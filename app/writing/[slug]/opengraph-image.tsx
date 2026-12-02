@@ -8,7 +8,7 @@ import { formatDate, getPost, getPosts } from "@/lib/writing";
 // chat: the title in black on oatmeal, a byline with Usman's photo, and the
 // post's own picture on the right. The byline sits at the top because X lays
 // its title label over the bottom-left corner.
-export const alt = "A post from Usman Tahir's blog";
+export const alt = "Share card for a post on Usman Tahir's blog: the title, his byline and the post's picture";
 export const size = OG_SIZE;
 export const contentType = OG_TYPE;
 

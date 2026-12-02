@@ -34,17 +34,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const url = `/writing/${slug}`;
   const title = `${post.title} · Usman Tahir`;
+  // Search results get the short title and description when a post sets
+  // them; the share cards keep the full headline.
+  const description = post.seoDescription ?? post.description;
 
   return {
-    title,
-    description: post.description,
-    keywords: post.tags,
+    title: post.seoTitle ? { absolute: post.seoTitle } : title,
+    description,
+    keywords: post.keywords,
     alternates: { canonical: url, types: FEED_ALTERNATE },
     openGraph: {
       type: "article",
       url,
       title,
-      description: post.description,
+      description,
       siteName: SITE_NAME,
       locale: "en_US",
       publishedTime: post.date,
@@ -57,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       site: X_HANDLE,
       creator: X_HANDLE,
       title,
-      description: post.description,
+      description,
     },
     ...(post.draft && { robots: { index: false, follow: false } }),
   };
@@ -77,13 +80,13 @@ export default async function PostPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.description,
+    description: post.seoDescription ?? post.description,
     datePublished: post.date,
     dateModified: post.updated,
     url,
     mainEntityOfPage: url,
     image: `${url}/opengraph-image`,
-    keywords: post.tags.join(", "),
+    keywords: post.keywords.join(", "),
     author: { "@type": "Person", "@id": PERSON_ID, name: PERSON.name, url: PERSON.url },
     publisher: { "@id": PERSON_ID },
   };

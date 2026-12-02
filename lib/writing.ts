@@ -20,6 +20,12 @@ export type Post = {
   card?: { src: string; alt: string };
   /** One line for the share band at the end; a general one when unset. */
   share?: string;
+  /** Search-result title (about 60 characters); the page headline stays. */
+  seoTitle?: string;
+  /** Search-result description (about 150 characters); the standfirst stays. */
+  seoDescription?: string;
+  /** Phrases people search for, from the 2 Dec 2026 research. */
+  keywords: string[];
   minutes: number;
   /** The post's h2s, for the contents list. */
   headings: Heading[];
@@ -79,7 +85,7 @@ function readPost(file: string): Post {
   const { data, content } = matter(
     readFileSync(path.join(POSTS_DIR, file), "utf8"),
   );
-  const { title, date, updated, description, draft = false, tags = [], image, imageAlt, card, cardAlt, share } = data;
+  const { title, date, updated, description, draft = false, tags = [], image, imageAlt, card, cardAlt, share, seoTitle, seoDescription, keywords } = data;
 
   if (typeof title !== "string" || !title.trim()) throw fail("needs a title");
   if (typeof description !== "string" || !description.trim()) {
@@ -126,6 +132,16 @@ function readPost(file: string): Post {
     throw fail("share must be one line of text");
   }
 
+  if (seoTitle !== undefined && (typeof seoTitle !== "string" || seoTitle.length > 65)) {
+    throw fail("seoTitle must be text of at most 65 characters");
+  }
+  if (seoDescription !== undefined && (typeof seoDescription !== "string" || seoDescription.length > 165)) {
+    throw fail("seoDescription must be text of at most 165 characters");
+  }
+  if (keywords !== undefined && (!Array.isArray(keywords) || keywords.some((k) => typeof k !== "string"))) {
+    throw fail("keywords must be a list of phrases");
+  }
+
   if (!draft && content.includes("<Todo")) {
     throw fail("still has a <Todo>; finish it or keep draft: true");
   }
@@ -143,6 +159,9 @@ function readPost(file: string): Post {
     image: image ? { src: image, alt: imageAlt } : undefined,
     card: card ? { src: card, alt: cardAlt } : undefined,
     share,
+    seoTitle,
+    seoDescription,
+    keywords: keywords ?? tags,
     minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
     headings: headingsOf(content),
   };

@@ -6,6 +6,9 @@ tags: ["AI engineering", "Architecture", "Bravilo"]
 card: "/writing/rules-as-regions/scenes/one-seat.webp"
 cardAlt: "Two knitted characters reaching for the same small seat in a row of tiny seats"
 draft: false
+seoTitle: "AI agent guardrails: the LLM reads, a table decides"
+seoDescription: "My AI coach kept regressing. Now the LLM extracts quoted facts, code decides from a table of rules, and a test fails when two rules overlap."
+keywords: ["AI agent guardrails", "deterministic AI agent", "regression testing AI agents", "AI agents vs deterministic workflows", "LLM structured output", "why AI agents fail", "decision table", "DMN hit policy"]
 ---
 
 This is for anyone whose AI agent picks between actions: a refund, a support reply, an approval, a change to someone's workout. In October my AI gym coach kept breaking in the same way, and every fix made one file bigger. The decision about what to do next was in the wrong place. So I moved it. The model now reports what it read, code picks the action from a table of rules, and the tests fail when two rules could both apply and nobody has said which one wins.
