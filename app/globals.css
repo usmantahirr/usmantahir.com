@@ -5669,3 +5669,43 @@ html.storyopen {
 .postfoot .bylinelinks a:hover {
   text-decoration: none;
 }
+
+/* Sources (remark-gfm footnotes): set apart from the end of the post with a
+   hairline, a small label and smaller muted type, so they don't read as more
+   of the article. */
+.post .footnotes {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.post .footnotes::before {
+  content: "Sources" / "";
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ember-ink);
+}
+.post .footnotes ol {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+.post .footnotes li {
+  margin: 0 0 0.5rem;
+  font-size: inherit;
+  overflow-wrap: anywhere;
+}
+.post .footnotes li p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.post .footnotes li::marker {
+  color: var(--muted);
+  font-size: 0.875em;
+}
