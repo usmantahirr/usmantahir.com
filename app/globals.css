@@ -32,6 +32,7 @@ body {
   --sage3: #b7c6a8;
   --moss: #3f5236;
   --onember: #fbf3ea;
+  --head: #4a1d19; /* brown-tinted maroon: post titles and section headings */
   font-family: var(--font-hanken), system-ui, sans-serif;
   color: var(--ink);
   background: var(--bg);
@@ -61,6 +62,7 @@ body {
   --sage3: rgba(255, 255, 255, 0.12);
   --moss: #b3c7a0;
   --onember: #16120e;
+  --head: #ecc4b6;
 }
 .disp {
   font-family: var(--font-display), system-ui, sans-serif;
@@ -5103,4 +5105,567 @@ html.storyopen {
     justify-self: start;
     margin-top: 2px;
   }
+}
+
+/* ---------- Title on wide screens ---------- */
+/* The title stays inside the text column (800px) instead of running out to
+   the picture edge, at a size that leaves room for the opening on the first
+   screen. Filled lines, so it doesn't sit as short lines on the left. */
+@media (min-width: 1200px) {
+  .postpage .writetitle {
+    font-size: clamp(2.5rem, 3.2vw, 3rem);
+    line-height: 1.1;
+    margin-right: 0;
+    text-wrap: pretty;
+  }
+  .postpage .poststand {
+    max-width: 720px;
+    font-size: 1.25rem;
+  }
+}
+
+/* ---------- Parts for posts about checking claims (FactParts, Dots) ---------- */
+.post > .quote {
+  max-width: 800px;
+  margin: 32px auto 36px !important;
+}
+.quote blockquote,
+.post .quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.quote blockquote p {
+  margin: 0;
+}
+.quote .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.quote figcaption a {
+  color: var(--ember-ink);
+}
+
+/* block: a passage from a source */
+.post .quote.block blockquote {
+  padding: 2px 0 2px 24px;
+  border-left: 2px solid var(--ember);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.quote.block figcaption {
+  margin: 10px 0 0 26px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* pull: our own line, repeated */
+.post > .quote.pull {
+  padding: 26px 0 22px;
+  border-block: 1px solid var(--line2);
+  text-align: center;
+}
+.post .quote.pull p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  line-height: 1.2;
+  color: var(--head);
+  text-wrap: balance;
+}
+
+/* claim card */
+.post > .quote.card {
+  padding: 20px 24px 16px;
+  border: 1px solid var(--line2);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+.quote.card .qwho {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.post .quote.card blockquote {
+  margin: 10px 0 14px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.25;
+  text-indent: -0.42em;
+}
+.quote.card footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.quote.card .qseen {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.qtag,
+.stamp {
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1.5px solid currentColor;
+}
+.qtag {
+  font-size: 11px;
+  line-height: 1;
+  border-radius: 3px;
+  padding: 6px 9px;
+}
+.qtag.wrong,
+.stamp.wrong {
+  color: var(--ember-ink);
+}
+.qtag.true,
+.stamp.true {
+  color: var(--moss);
+}
+.qtag.open,
+.stamp.open {
+  color: var(--muted);
+}
+
+/* claim exhibit: the claim the post turns on, with its verdict stamped */
+.post > .quote.exhibit {
+  position: relative;
+  padding: 28px 190px 24px 0;
+  border-block: 1px solid var(--line2);
+}
+.post .quote.exhibit blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1.2;
+  color: var(--ink);
+  padding-left: 0.5em;
+  text-indent: -0.5em;
+  text-wrap: balance;
+}
+.quote.exhibit figcaption {
+  margin-top: 12px;
+  padding-left: 0.9em;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.post .quote.exhibit .stamp {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  max-width: 150px;
+  margin: 0;
+  transform: translateY(-50%) rotate(-8deg);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+  border-width: 2.5px;
+  border-radius: 6px;
+  padding: 10px 13px;
+}
+@media (max-width: 640px) {
+  .post > .quote.exhibit {
+    padding-right: 0;
+  }
+  .post .quote.exhibit .stamp {
+    position: static;
+    display: inline-block;
+    transform: rotate(-4deg);
+    margin: 16px 0 0 0.9em;
+  }
+}
+
+.post > .dots,
+.post > .tally {
+  margin: 36px auto 40px !important;
+  padding: 24px 0 18px;
+  border-block: 1px solid var(--line2);
+}
+.post > .dots {
+  max-width: 960px;
+}
+.dots figcaption,
+.tally figcaption {
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.dotsgrid {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: clamp(6px, 1.2vw, 12px);
+}
+.dot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.dot.ember {
+  background: var(--ember);
+}
+.dot.ink {
+  background: var(--ink2);
+}
+.dot.moss {
+  background: var(--moss);
+}
+.dot.soft {
+  background: var(--ink2);
+  opacity: 0.32;
+}
+.dot.ring {
+  border: 3px solid var(--ember);
+}
+.post .dotslegend {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 20px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--ink2);
+}
+.post .dotslegend li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+  margin: 0;
+  padding: 0;
+}
+.post .dotslegend li::before {
+  content: none;
+}
+.dotslegend .dot {
+  width: 16px;
+  margin-top: 6px;
+}
+.dotslegend .dot.ring {
+  border-width: 2px;
+}
+.dotslegend b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.tallygrid {
+  display: grid;
+  grid-template-columns: repeat(34, minmax(0, 1fr));
+  gap: 4px;
+}
+.tallygrid i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--ink2);
+  opacity: 0.18;
+}
+.tallygrid i.on,
+.tallykey i.on {
+  background: var(--ember);
+  opacity: 1;
+}
+.post .tallykey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 18px 0 0;
+  font-size: 0.95rem;
+  color: var(--ink2);
+}
+.tallykey span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tallykey i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--ink2);
+  opacity: 0.25;
+}
+.tallykey b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.post > .claimcards {
+  max-width: 960px;
+  margin: 28px auto 40px !important;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 40px;
+}
+.claimcard {
+  min-width: 0;
+  padding: 16px 0 6px;
+  border-top: 1px solid var(--line2);
+}
+.claimcard.held {
+  border-top-color: var(--ember);
+}
+.claimcard:not(.held) .cctag {
+  color: var(--moss);
+}
+.cctag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.claimcard.held .cctag {
+  color: var(--ember-ink);
+}
+.post .ccclaim {
+  margin: 10px 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.post .ccbody {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+
+@media (max-width: 700px) {
+  .post > .claimcards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .post .dotslegend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dotsgrid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+  .tallygrid {
+    grid-template-columns: repeat(17, minmax(0, 1fr));
+  }
+  .post > .dots,
+  .post > .tally {
+    padding: 20px 0 16px;
+  }
+}
+
+/* ---------- Post headings: maroon, larger, numbered ---------- */
+/* Near-black on the oatmeal read harsh and sat too close to the body text.
+   A brown-tinted maroon keeps them strong but warm; a small terracotta number above each
+   section marks the way through a long post. */
+.postpage .writetitle {
+  color: var(--head);
+}
+.post {
+  counter-reset: section;
+}
+.post h2:not(.sr-only) {
+  counter-increment: section;
+  color: var(--head);
+  font-size: clamp(1.75rem, 2.6vw, 2.125rem);
+  line-height: 1.15;
+  margin-top: 72px;
+}
+.post h2:not(.sr-only)::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: var(--ember-ink);
+}
+.post h3 {
+  color: var(--head);
+}
+
+/* ---------- Share band at the end of a post ---------- */
+/* Sage, like the homepage bands: one line and three round buttons. It marks
+   the end of the article, so the footer needs no rule above it. */
+.postpage .postfoot {
+  border-top: 0;
+  padding-top: 0;
+}
+.shareband {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 28px;
+  padding: 26px 28px;
+  background: var(--sage);
+  border-radius: 8px;
+}
+.shareband p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+.shareband .sharehead {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: var(--head);
+}
+.sharebtns {
+  display: flex;
+  gap: 10px;
+}
+.sharebtn {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--sage2);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.sharebtn:hover,
+.sharebtn:focus-visible {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: var(--onember);
+}
+.sharebtn.done {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: var(--bg);
+}
+.shareband .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .shareband {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 20px;
+  }
+}
+
+/* ---------- Author byline at the end of a post ---------- */
+/* Quiet on purpose: the reader has just seen how Usman thinks, so the card
+   credits the writer and leaves one open door, without the pitch line. */
+.byline {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 18px 22px;
+  align-items: start;
+  margin: 44px 0 0;
+  max-width: 700px;
+}
+.bylinephoto {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.byline p {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink2);
+}
+.byline .bylinename {
+  margin: 2px 0 6px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--head);
+}
+.byline .bylineinvite {
+  margin-top: -2px;
+  color: var(--ink);
+}
+.byline .bylinelinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+.bylinelinks a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line2);
+  padding-bottom: 1px;
+}
+.bylinelinks a:hover {
+  color: var(--ember-ink);
+  border-color: var(--ember);
+}
+.bylinelinks .bylinecta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.bylinelinks .bylinecta:hover {
+  border-color: var(--ember);
+  color: var(--ember-ink);
+}
+.bylinecta svg {
+  transition: transform 0.15s;
+}
+.bylinecta:hover svg {
+  transform: translateX(2px);
+}
+@media (max-width: 560px) {
+  .byline {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 14px 16px;
+  }
+  .bylinephoto {
+    width: 56px;
+    height: 56px;
+  }
+}
+.postfoot .bylinelinks a,
+.postfoot .bylinelinks a:hover {
+  text-decoration: none;
 }

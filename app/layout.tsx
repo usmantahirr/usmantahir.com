@@ -29,7 +29,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 const DESCRIPTION =
-  "Usman Tahir, senior product engineer in Amsterdam. 10+ years building and owning products end-to-end across fintech, insurance, and healthcare.";
+  "Usman Tahir, senior product engineer and founder in Amsterdam. Bring me a hard product problem, and I'll solve it, usually with AI. 10+ years across fintech, insurance and healthcare.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

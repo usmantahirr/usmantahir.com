@@ -1,0 +1,71 @@
+import { ImageResponse } from "next/og";
+import { CLAY, INK, OG_FONTS, OG_SIZE, OG_TYPE, asJpeg, asset, jpegUri } from "@/lib/og";
+import { OG_IMAGE } from "@/lib/site";
+
+// The card shown when the homepage or the blog index is shared. The LinkedIn
+// portrait, with its own linen wall extended to the left (outpainted,
+// colour-matched, the original photo laid back over it), and the site's line
+// in black on the wall.
+//
+// Two rules from checking it in each app: the face sits inside the middle
+// square, which is all WhatsApp's small preview shows; and the bottom-left
+// stays empty, because X lays its title label over that corner.
+export const alt = OG_IMAGE.alt;
+export const size = OG_SIZE;
+export const contentType = OG_TYPE;
+
+const wall = jpegUri(asset("og-portrait-wall.jpg"));
+
+export default async function Image() {
+  return asJpeg(
+    new ImageResponse(
+      (
+        <div style={{ width: "100%", height: "100%", display: "flex", position: "relative" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={wall} alt="" width={1200} height={630} style={{ position: "absolute", top: 0, left: 0, width: 1200, height: 630 }} />
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: 520,
+              height: 630,
+              display: "flex",
+              flexDirection: "column",
+              padding: "58px 0 0 64px",
+              gap: 34,
+            }}
+          >
+            <div style={{ display: "flex", fontFamily: "Serif", fontSize: 26, color: INK }}>
+              usman<span style={{ color: CLAY }}>·</span>tahir
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+              <div style={{ fontFamily: "Serif", fontSize: 58, lineHeight: 1.06, color: INK }}>
+                Bring me a hard product problem.
+              </div>
+              <div style={{ fontFamily: "Sans", fontWeight: 500, fontSize: 28, color: INK }}>
+                I&rsquo;ll solve it, usually with AI.
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 12,
+                  marginTop: 6,
+                  fontFamily: "Sans",
+                  fontWeight: 500,
+                  fontSize: 22,
+                  color: INK,
+                }}
+              >
+                <div style={{ width: 9, height: 9, borderRadius: 5, background: CLAY }} />
+                Senior Product Engineer · Amsterdam
+              </div>
+            </div>
+          </div>
+        </div>
+      ),
+      { ...OG_SIZE, fonts: OG_FONTS },
+    ),
+  );
+}

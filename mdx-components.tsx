@@ -4,10 +4,15 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { Diagram } from "@/components/Diagram";
 import { Clip } from "@/components/Clip";
 import { Cast, Cycle, Dates, Figure, Funnel, Lesson, RingMark, Rule, Split, Steps, Summary, Todo } from "@/components/PostParts";
-import { Bars, Evidence, Flow, PairCheck, SeatMap } from "@/components/RegionParts";
+import { Bars, Dots, Evidence, Flow, PairCheck, SeatMap } from "@/components/RegionParts";
+import { Cases, Quote, Tally } from "@/components/FactParts";
 
 const components: MDXComponents = {
   Bars,
+  Dots,
+  Cases,
+  Quote,
+  Tally,
   Cast,
   Clip,
   Cycle,

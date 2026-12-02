@@ -18,6 +18,8 @@ export type Post = {
   image?: { src: string; alt: string };
   /** A picture for the post's card on the index, not shown on the post. */
   card?: { src: string; alt: string };
+  /** One line for the share band at the end; a general one when unset. */
+  share?: string;
   minutes: number;
   /** The post's h2s, for the contents list. */
   headings: Heading[];
@@ -77,7 +79,7 @@ function readPost(file: string): Post {
   const { data, content } = matter(
     readFileSync(path.join(POSTS_DIR, file), "utf8"),
   );
-  const { title, date, updated, description, draft = false, tags = [], image, imageAlt, card, cardAlt } = data;
+  const { title, date, updated, description, draft = false, tags = [], image, imageAlt, card, cardAlt, share } = data;
 
   if (typeof title !== "string" || !title.trim()) throw fail("needs a title");
   if (typeof description !== "string" || !description.trim()) {
@@ -120,6 +122,10 @@ function readPost(file: string): Post {
     }
   }
 
+  if (share !== undefined && (typeof share !== "string" || !share.trim())) {
+    throw fail("share must be one line of text");
+  }
+
   if (!draft && content.includes("<Todo")) {
     throw fail("still has a <Todo>; finish it or keep draft: true");
   }
@@ -136,6 +142,7 @@ function readPost(file: string): Post {
     tags,
     image: image ? { src: image, alt: imageAlt } : undefined,
     card: card ? { src: card, alt: cardAlt } : undefined,
+    share,
     minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
     headings: headingsOf(content),
   };

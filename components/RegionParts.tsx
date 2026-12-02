@@ -200,3 +200,44 @@ export function Evidence({
     </figure>
   );
 }
+
+/**
+ * A count shown as dots, one per item, grouped by outcome. Each group has a
+ * tone: "ember" (the finding), "ink" (solid), "soft" (faded) or "ring"
+ * (outline only), so the groups stay apart without new colours.
+ */
+export function Dots({
+  label,
+  caption,
+  groups,
+}: {
+  label: string; // the chart in words, for screen readers
+  caption?: string;
+  groups: { name: string; count: number; tone: "ember" | "ink" | "moss" | "soft" | "ring" }[];
+}) {
+  let n = 0;
+  return (
+    <figure className="dots">
+      <div role="img" aria-label={label}>
+        <div className="dotsgrid" aria-hidden="true">
+          {groups.flatMap((g) =>
+            Array.from({ length: g.count }, (_, k) => (
+              <i key={`${g.name}-${k}`} className={`dot ${g.tone}`} style={{ ["--i" as string]: n++ }} />
+            )),
+          )}
+        </div>
+        <ul className="dotslegend" aria-hidden="true">
+          {groups.map((g) => (
+            <li key={g.name}>
+              <i className={`dot ${g.tone}`} />
+              <span>
+                <b>{g.count}</b> {g.name}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}

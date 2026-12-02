@@ -1,0 +1,179 @@
+---
+title: "I asked AI to fact-check about 2,000 claims. Then I checked the fact-checker."
+date: 2026-12-02
+description: "My AI fact-checker caught a famous myth and also called good advice wrong, in the same confident voice. So I rechecked its verdicts the way newsrooms do."
+tags: ["AI engineering", "Research", "Process"]
+card: "/writing/checking-the-fact-checker/scenes/stamp.webp"
+cardAlt: "Two knitted characters at a desk: one stamps index cards fast, the other turns one card over with a magnifying glass"
+share: "Know someone who trusts AI research a little too quickly? Send them this."
+draft: false
+---
+
+<Quote claim stamp by="Usually credited to Jerome Bruner" verdict="No source found">“Stories are 22 times more memorable than facts.”</Quote>
+
+You've probably seen that line. It turns up on conference slides, in marketing courses, and on a Stanford leadership page. It's usually credited to the psychologist Jerome Bruner.
+
+My AI fact-checker flagged it, and it was right to. A writer who bought Bruner's book to find the line couldn't find it there.[^1] The best study on the question, a 2021 review of 37 papers and 33,078 participants, found that people do remember stories better than plain explanations, by a moderate margin. Nowhere near 22 times.[^2]
+
+I liked that. The checker was sharp.
+
+In another note, the same checker marked a creator wrong for recommending a 14-day free trial. I went to the data. RevenueCat, which runs in-app subscriptions for apps, looked at more than 17,000 of them: on monthly plans, trials of 10 to 16 days converted 46.6% of people, and trials of 5 to 9 days converted 45.9%. On yearly plans, the share who paid and renewed rose with trial length.[^3] The advice was fine.
+
+So the checker that caught a famous myth was also ready to talk me out of reasonable advice, in the same confident voice. I couldn't tell which verdicts were which.
+
+<Figure
+  src="/writing/checking-the-fact-checker/scenes/stamp.webp"
+  alt="Two knitted characters at a desk. One stamps a stack of index cards quickly with a red stamp; the other holds a magnifying glass and turns one stamped card over to look closer."
+  caption="One stamps fast. The other turns a card over."
+  width={1600}
+  height={905}
+/>
+
+## The library
+
+I build apps on my own, and most of what I know about growth, design and pricing I learned from creators: videos, podcasts, articles. Advice is cheap and some of it is wrong, so I keep a library. Each source becomes a note. Each note is split into the claims it makes. An AI model checks every claim and gives it a verdict: confirmed, plausible, opinion, can't be checked, misstated, or contradicted.
+
+Today the library holds 202 notes and 1,993 claims. 204 of them are marked misstated or contradicted, the library's two ways of saying wrong. When I decide something about pricing or onboarding, I read what it says first. A wrong verdict there can quietly kill a good idea.
+
+## Show me
+
+On 19 November I was planning a post about the library, and I wrote down one line: "We cannot say that somebody's claim is rejected without backing it up with data." Then I asked myself how I knew any of its verdicts were right.
+
+So I asked the library to show its work. Of the 204 wrong verdicts, 11 link to a source. The rest give a reason in words, and some name a paper, but there's nothing to click.
+
+<Tally
+  label="204 verdicts marked wrong. 11 link to a source; 193 don't."
+  total={204}
+  marked={11}
+  markedName="link to a source you can open"
+  restName="give a reason, but nothing to click"
+  caption="Every square is one claim the library marked wrong, as of 2 December."
+/>
+
+Then I rechecked them, as close to the way a newsroom works as one person with AI helpers can get. I picked 40 of the wrong verdicts at random. Eight separate AI checkers took five each, and none of them could see the first verdict. Each had to find the creator's exact words, read them in context, go to the original source, find a second independent source, write down the best evidence for the claim, and only then decide.
+
+<Flow
+  label="40 verdicts picked at random go to 8 checkers who can't see the first verdict. Each finds the exact words and two sources, then gives a second verdict. Where the two verdicts disagree, I decide."
+  caption="The second check never saw the first. Where they disagreed, I read both."
+  steps={[
+    { name: "40 at random", sub: "from 196 'wrong'" },
+    { name: "8 checkers", sub: "first verdict hidden" },
+    { name: "Exact words", sub: "two sources, then a verdict" },
+    { name: "I decide", sub: "where they disagree", mine: true },
+  ]}
+/>
+
+27 of the 40 held up as wrong. On the other 13, the second checker disagreed with the first.
+
+That looked like a big finding: one in three. But a second AI disagreeing isn't proof either. So I went through the 13 myself, one at a time, with both answers and both sets of sources in front of me.
+
+<Figure
+  src="/writing/checking-the-fact-checker/scenes/decide.webp"
+  alt="A knitted character sits between two others at a desk, studying one index card under a lamp with a magnifying glass. The character on the left pushes a card stamped red, the one on the right a card stamped green."
+  caption="Two checkers, two stamps. Where they disagreed, I read both and decided."
+  width={1600}
+  height={905}
+/>
+
+I sided with the recheck on 5 and with the first verdict on 8. The second checker had its own habit: it was quick to call a growth tactic "just an opinion" when the tactic broke a platform's rules. Buying followers to get past Instagram's message limits. Starting a new account to escape a TikTok restriction. Posting an ad that pretends not to be one. Those are wrong, whatever you call them.
+
+<Dots
+  label="40 wrong verdicts rechecked: 27 still wrong on both checks, 8 still wrong after I overruled the second checker, 2 actually true, 3 an opinion rather than a fact."
+  caption="Each dot is one claim the library called wrong. The last five weren't."
+  groups={[
+    { name: "still wrong, both checks agreed", count: 27, tone: "ember" },
+    { name: "still wrong, after I overruled the recheck", count: 8, tone: "ring" },
+    { name: "actually true", count: 2, tone: "moss" },
+    { name: "an opinion, not a fact", count: 3, tone: "soft" },
+  ]}
+/>
+
+So 5 of the 40 "wrong" verdicts were themselves wrong. About one in eight. Smaller than one in three, and still enough that I can't act on a verdict without opening it.
+
+And in 9 of the 40, the recheck found the library had written the claim down in a way the source never put it. The 22× line is one: the library filed it under the 2021 study, which never mentions the number.
+
+## Four of the forty
+
+<Cases
+  cases={[
+    {
+      tag: "Still wrong",
+      held: true,
+      claim: "\"iOS 17 reached 77% adoption within six months.\"",
+      body: <>Apple's 77% came in June 2024, about nine months after release. The comparison in the same sentence, Android 14 at 13% "after a year", was about seven months in. Both numbers are real. Both time spans are wrong.</>,
+    },
+    {
+      tag: "Still wrong, in one detail",
+      held: true,
+      claim: "Mister Rogers carried a social worker's quote in his wallet.",
+      body: <>He did carry it. It was written by Sister Mary Lou Kownacki, a Benedictine nun, and first printed in 1994.</>,
+    },
+    {
+      tag: "Overturned",
+      claim: "\"Never use the passive where you can use the active.\"",
+      body: <>The checker marked it contradicted because Orwell used plenty of passives himself. But the claim was only that Orwell wrote this rule, and he did, word for word. The checker graded advice as if it were a fact.</>,
+    },
+    {
+      tag: "Overturned, with a catch",
+      claim: "Adding statistics to a child's story lowers giving.",
+      body: <>In the 2007 study, people gave $2.38 on average after one girl's story, and $1.43 when statistics were added. True to the study. But a pre-registered replication found no effect. True and settled aren't the same thing.</>,
+    },
+  ]}
+/>
+
+Sources: iOS 17,[^4] Mister Rogers,[^5] Orwell,[^6] the 2007 study[^7] and its replication.[^8]
+
+## How the professionals do it
+
+<Figure
+  src="/writing/checking-the-fact-checker/scenes/desk.webp"
+  side="right"
+  alt="A wooden desk in window light: two printed papers with highlighted passages joined by a thin red thread, a red pencil, sticky tabs and a magnifying glass."
+  caption="Two independent sources that agree. The newsroom standard."
+  width={1600}
+  height={905}
+/>
+
+None of this is new to newsrooms. At PolitiFact the burden of proof is on the speaker, and three editors vote on every rating; two votes carry it.[^9] Full Fact aims for at least two sources for the central claim of each check, and another researcher reviews everything before it goes up.[^10] The code that fact-checkers around the world sign asks for more than one named source where possible.[^11]
+
+A Stanford study compared professional fact-checkers, historians and first-year college students judging websites. The fact-checkers did best. They left the page quickly and read what other sources said about it.[^12]
+
+Full Fact uses AI too. It uses it to find claims worth checking, and keeps human experts in the loop for the verdicts.[^13] My library had it the other way round: AI gave the verdicts, and I rarely looked.
+
+So I'm changing four things. A claim can't be marked wrong without a link to a source I can open. Each claim keeps the creator's exact words. Anything a decision rests on gets a second check that can't see the first. And when the two checks disagree, I decide.
+
+<Summary
+  label="Five checks before you trust AI research"
+  points={[
+    "No link, no verdict. If it can't point to a source you can open, it's an opinion.",
+    "Read the exact words. Many \"wrong\" claims were never said that way.",
+    "Go to the original. Not the blog that quoted the study. The study.",
+    "Find two independent sources. One source can be wrong the same way the claim is.",
+    "Make the call yourself. Let AI find and gather; decide where it matters.",
+  ]}
+/>
+
+## How I checked this post
+
+- **Sample:** 40 claims picked at random (seed 20261119) on 19 November, from the 196 distinct claims then marked misstated or contradicted, leaving out one note I rechecked by hand. The library held 1,927 claims that day.
+- **Checkers:** eight AI agents, five claims each, who couldn't see the first verdicts.
+- **Each check recorded:** the exact words, the context, a primary and a second source with links, the best evidence for the claim, a verdict and a confidence.
+- **Final call:** where the two checks disagreed (13 claims), I read both and decided. I sided with the recheck on 5.
+- **Limits:** the second checker is AI too, 40 is a small sample, and the trial numbers are one company's own data, which shows what happened, not why.
+- **Counts in this post** were rechecked on 2 December.
+
+Which AI verdict have you trusted without opening the source? Tell me on LinkedIn or X.
+
+[^1]: Patience Davies, "The case of the missing author" (2021). [patiencedavies.com](https://patiencedavies.com/2021/01/27/the-case-of-the-missing-author-just-where-did-the-claim-that-stories-are-22-times-more-memorable-than-facts-alone-come-from)
+[^2]: Mar, Li, Nguyen and Ta (2021), "Memory and comprehension of narrative versus expository texts: a meta-analysis", Psychonomic Bulletin & Review. [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8219577/)
+[^3]: RevenueCat (2026), free trial length benchmarks. [revenuecat.com](https://www.revenuecat.com/blog/growth/free-trial-length/)
+[^4]: MacRumors on Apple's final iOS 17 figures (June 2024), [macrumors.com](https://www.macrumors.com/2024/06/11/apple-shares-final-ios-17-adoption-stats/); 9to5Google on Android distribution (May 2024 data), [9to5google.com](https://9to5google.com/2024/07/30/android-distribution-numbers-2024-update/)
+[^5]: Quote Investigator (2022). [quoteinvestigator.com](https://quoteinvestigator.com/2022/06/09/heard-story/)
+[^6]: George Orwell, "Politics and the English Language" (1946). [orwellfoundation.com](https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/)
+[^7]: Small, Loewenstein and Slovic (2007), Study 3. [cmu.edu (PDF)](https://www.andrew.cmu.edu/user/gl20/GeorgeLoewenstein/Papers_files/pdf/SympathyCallousness.pdf)
+[^8]: FORRT replication atlas entry for the 2007 study. [forrt.org](https://forrt.org/flora-replication-atlas/doi/10.1016/j.obhdp.2006.01.005/)
+[^9]: PolitiFact, "The principles of the Truth-O-Meter" (2018). [politifact.com](https://www.politifact.com/article/2018/feb/12/principles-truth-o-meter-politifacts-methodology-i/)
+[^10]: Full Fact, "How we fact check". [fullfact.org](https://fullfact.org/how-we-fact-check/)
+[^11]: IFCN Code of Principles. [poynter.org](https://ifcncodeofprinciples.poynter.org/the-commitments)
+[^12]: Wineburg and McGrew, "Lateral reading" (Stanford, 2018; Teachers College Record, 2019). [stanford.edu](https://purl.stanford.edu/yk133ht8603)
+[^13]: Full Fact, "How AI can help fact checkers" (2025). [fullfact.org](https://fullfact.org/blog/2025/feb/how-ai-can-help-fact-checkers/)

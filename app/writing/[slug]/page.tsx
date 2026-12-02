@@ -11,7 +11,6 @@ import {
   LINKEDIN_URL,
   PERSON,
   PERSON_ID,
-  PITCH,
   SITE_NAME,
   SITE_URL,
   X_HANDLE,
@@ -137,27 +136,37 @@ export default async function PostPage({ params }: Props) {
         <PostMotion />
 
         <footer className="postfoot">
-          <ShareLinks url={url} title={post.title} />
+          <ShareLinks url={url} title={post.title} line={post.share} />
 
-          <section className="author" aria-label="About the author">
-            <p className="authorname disp">Usman Tahir</p>
-            <p>
-              Senior product engineer and founder in Amsterdam. I take on hard
-              product problems and help teams scale, automate the busywork and
-              get more out of their time. {PITCH}
-            </p>
-            <p className="authorlinks">
-              <Link href="/#contact">Work with me</Link>
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                Follow on LinkedIn
-              </a>
-              {X_URL && (
-                <a href={X_URL} target="_blank" rel="noopener noreferrer">
-                  Follow on X
+          <section className="byline" aria-label="About the author">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="bylinephoto" src="/writing/usman-tahir.jpg" alt="Usman Tahir" width={72} height={72} />
+            <div>
+              <p className="bylinename disp">Usman Tahir</p>
+              <p>
+                Senior product engineer and founder in Amsterdam. I write about
+                building products with AI: what broke, what fixed it, and the
+                numbers behind it.
+              </p>
+              <p className="bylineinvite">Working on something hard? I&rsquo;m happy to hear about it.</p>
+              <p className="bylinelinks">
+                <Link className="bylinecta" href="/#contact">
+                  Work with me
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                    <path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z" fill="currentColor" />
+                  </svg>
+                </Link>
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                  LinkedIn
                 </a>
-              )}
-              <a href={FEED_PATH}>RSS</a>
-            </p>
+                {X_URL && (
+                  <a href={X_URL} target="_blank" rel="noopener noreferrer">
+                    X
+                  </a>
+                )}
+                <a href={FEED_PATH}>RSS</a>
+              </p>
+            </div>
           </section>
 
           {more.length > 0 && (

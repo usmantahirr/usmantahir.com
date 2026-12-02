@@ -41,8 +41,8 @@ export const FEED_ALTERNATE = {
 };
 
 export const OG_IMAGE = {
-  url: "/og.png",
+  url: "/opengraph-image", // drawn by app/opengraph-image.tsx
   width: 1200,
   height: 630,
-  alt: "Usman Tahir, senior product engineer. I build and own products end-to-end, from the problem to what ships.",
+  alt: "Usman Tahir, senior product engineer. Bring me a hard product problem, and I'll solve it, usually with AI.",
 };
