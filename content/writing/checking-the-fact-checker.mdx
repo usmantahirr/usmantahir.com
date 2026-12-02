@@ -34,11 +34,11 @@ So the checker that caught a famous myth was also ready to talk me out of reason
 
 ## The library
 
-I build apps on my own, and most of what I know about growth, design and pricing I learned from creators: videos, podcasts, articles. Advice is cheap and some of it is wrong, so I keep a library. Each source becomes a note. Each note is split into the claims it makes. An AI model checks every claim and gives it a verdict: confirmed, plausible, opinion, can't be checked, misstated, or contradicted.
+I build apps on my own, with [a team of Claude Code sessions](/writing/one-founder-ai-team) doing much of the work. Most of what I know about growth, design and pricing I learned from creators: videos, podcasts, articles. Advice is cheap and some of it is wrong, so I keep a library. Each source becomes a note. Each note is split into the claims it makes. An AI model checks every claim and gives it a verdict: confirmed, plausible, opinion, can't be checked, misstated, or contradicted.
 
 Today the library holds 202 notes and 1,993 claims. 204 of them are marked misstated or contradicted, the library's two ways of saying wrong. When I decide something about pricing or onboarding, I read what it says first. A wrong verdict there can quietly kill a good idea.
 
-## Show me
+## Can AI fact-check itself?
 
 On 19 November I was planning a post about the library, and I wrote down one line: "We cannot say that somebody's claim is rejected without backing it up with data." Then I asked myself how I knew any of its verdicts were right.
 
@@ -95,7 +95,7 @@ So 5 of the 40 "wrong" verdicts were themselves wrong. About one in eight. Small
 
 And in 9 of the 40, the recheck found the library had written the claim down in a way the source never put it. The 22× line is one: the library filed it under the 2021 study, which never mentions the number.
 
-## Four of the forty
+## Four cases from the forty
 
 <Cases
   cases={[
@@ -126,7 +126,7 @@ And in 9 of the 40, the recheck found the library had written the claim down in 
 
 Sources: iOS 17,[^4] Mister Rogers,[^5] Orwell,[^6] the 2007 study[^7] and its replication.[^8]
 
-## How the professionals do it
+## How professional fact-checkers work
 
 <Figure
   src="/writing/checking-the-fact-checker/scenes/desk.webp"
@@ -139,14 +139,18 @@ Sources: iOS 17,[^4] Mister Rogers,[^5] Orwell,[^6] the 2007 study[^7] and its r
 
 None of this is new to newsrooms. At PolitiFact the burden of proof is on the speaker, and three editors vote on every rating; two votes carry it.[^9] Full Fact aims for at least two sources for the central claim of each check, and another researcher reviews everything before it goes up.[^10] The code that fact-checkers around the world sign asks for more than one named source where possible.[^11]
 
-A Stanford study compared professional fact-checkers, historians and first-year college students judging websites. The fact-checkers did best. They left the page quickly and read what other sources said about it.[^12]
+A Stanford study compared professional fact-checkers, historians and first-year college students judging websites. The fact-checkers did best. They left the page quickly and read what other sources said about it, a habit the researchers call lateral reading.[^12]
 
 Full Fact uses AI too. It uses it to find claims worth checking, and keeps human experts in the loop for the verdicts.[^13] My library had it the other way round: AI gave the verdicts, and I rarely looked.
 
+Others have tested AI on this job. In 2023 PolitiFact gave ChatGPT 40 of its own fact-checks, and it matched PolitiFact's rating about half the time.[^14] A 2025 study of 15 models on more than 6,000 PolitiFact claims found they did poorly on their own. Given a database of past fact-checks to look things up in, the best setup scored 0.90 on a 0-to-1 scale, up from 0.27.[^15]
+
 So I'm changing four things. A claim can't be marked wrong without a link to a source I can open. Each claim keeps the creator's exact words. Anything a decision rests on gets a second check that can't see the first. And when the two checks disagree, I decide.
 
+## How to fact-check AI research: five checks
+
 <Summary
-  label="Five checks before you trust AI research"
+  label="Before you trust AI research"
   points={[
     "No link, no verdict. If it can't point to a source you can open, it's an opinion.",
     "Read the exact words. Many \"wrong\" claims were never said that way.",
@@ -155,6 +159,24 @@ So I'm changing four things. A claim can't be marked wrong without a link to a s
     "Make the call yourself. Let AI find and gather; decide where it matters.",
   ]}
 />
+
+## Questions about checking AI
+
+### Does a second AI checker fix it?
+
+Partly. In my recheck, a second AI checker disagreed with the first on 13 of 40 verdicts. When I read both, the first was right more often, 8 to 5, and the second was too quick to call rule-breaking growth tactics "just an opinion". Neither was safe to trust alone.
+
+### Can you trust an LLM as a judge?
+
+Not without its sources. Only 11 of the library's 204 "wrong" verdicts linked a source I could open. The rest gave a reason in words, in the same confident voice whether it was right or not.
+
+### How often was the AI fact-checker wrong?
+
+In a random sample of 40 "wrong" verdicts, 5 were themselves wrong: about one in eight. In 9 of the 40, the library had written the claim down differently from how the source put it.
+
+### How do professional fact-checkers decide?
+
+At PolitiFact, three editors vote on each rating. Full Fact aims for at least two sources for the central claim, and a second researcher reviews each check before it goes up.
 
 ## How I checked this post
 
@@ -180,3 +202,5 @@ Which AI verdict have you trusted without opening the source? Tell me on LinkedI
 [^11]: IFCN Code of Principles. [poynter.org](https://ifcncodeofprinciples.poynter.org/the-commitments)
 [^12]: Wineburg and McGrew, "Lateral reading" (Stanford, 2018; Teachers College Record, 2019). [stanford.edu](https://purl.stanford.edu/yk133ht8603)
 [^13]: Full Fact, "How AI can help fact checkers" (2025). [fullfact.org](https://fullfact.org/blog/2025/feb/how-ai-can-help-fact-checkers/)
+[^14]: Grace Abels, "Can ChatGPT fact-check? PolitiFact tested" (PolitiFact, 2023). [politifact.com](https://www.politifact.com/article/2023/may/30/can-chatgpt-fact-check-politifact-tested/)
+[^15]: DeVerna, Yang, Yan and Menczer (2025 preprint), summarised by Stanford's Cyber Policy Center, "AI Chatbots Struggle at Fact-Checking, but Curated Evidence Can Help" (2026). The score is macro F1. [stanford.edu](https://cyber.fsi.stanford.edu/node/38950)
