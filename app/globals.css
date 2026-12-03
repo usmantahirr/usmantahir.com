@@ -1801,11 +1801,15 @@ a:hover {
   grid-column: 3;
   grid-row: 1;
 }
-.postlead:hover .leadtitle {
-  text-decoration: underline;
-  text-decoration-color: var(--ember);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+/* Only where there is a real pointer: iOS keeps :hover on after a touch,
+   which left the title underlined while scrolling past it. */
+@media (hover: hover) {
+  .postlead:hover .leadtitle {
+    text-decoration: underline;
+    text-decoration-color: var(--ember);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
 }
 .postlead .postdesc {
   font-size: 1.15rem;
@@ -5708,4 +5712,179 @@ html.storyopen {
 .post .footnotes li::marker {
   color: var(--muted);
   font-size: 0.875em;
+}
+
+/* ---------- Phone hero: keep the text off his face ----------
+   The problem-first hero (a line above, a three-line headline, the
+   actions, the latest post) is taller than the old one, and on a phone
+   with Safari's bars showing it climbed over his face. On phones the
+   type steps down a size, and on short screens the figure is a little
+   smaller and pinned to the top, so his head stays clear and the text
+   starts at his chest. */
+@media (max-width: 600px), (max-width: 1024px) and (orientation: portrait) {
+  .site .herocontent {
+    padding-bottom: 30px;
+    /* the desktop indent would stack on .wrap's own gutter, leaving the
+       text 48px from the left edge and 24px from the right */
+    padding-left: 0;
+  }
+  .kick {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .site .hero .h1 {
+    font-size: clamp(2.1rem, 8.8vw, 2.6rem);
+    max-width: 12ch;
+  }
+  .site .hero .sub {
+    font-size: 17px;
+    line-height: 1.5;
+    margin-top: 14px;
+  }
+  .site .hero .ctarow {
+    margin-top: 22px;
+    gap: 20px;
+  }
+  .site .heronew.herolatest {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 600px) and (max-height: 820px) {
+  .hmedia video,
+  .hmedia img {
+    top: 0;
+    bottom: auto;
+    height: calc(84svh - 76px);
+  }
+}
+
+/* ---------- Footnote back-links: a drawn arrow, not an emoji ----------
+   remark-gfm writes "↩" in the link, and iOS draws that character as a
+   blue emoji tile. The character is hidden and a small hooked arrow in
+   the text colour is drawn instead; the link keeps its aria-label. */
+.post .footnotes .data-footnote-backref {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  margin-left: 0.1em;
+  vertical-align: -0.28em;
+  line-height: 1;
+  overflow: hidden;
+  text-indent: 200%;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7 4.5 11.5 9 16M5 11.5h9a5 5 0 0 1 0 10h-2' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 0.95em 0.95em no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7 4.5 11.5 9 16M5 11.5h9a5 5 0 0 1 0 10h-2' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 0.95em 0.95em no-repeat;
+  background: currentColor;
+}
+.post .footnotes .data-footnote-backref:hover {
+  color: var(--ember-ink);
+}
+
+/* ---------- Claim exhibit on phones ----------
+   On a laptop the stamp sits beside the claim. On a phone it used to drop
+   under the credit and wrap onto two lines. Here it is one line, set at
+   the right under the credit, so it reads as a stamp on the card. */
+@media (max-width: 640px) {
+  .post .quote.exhibit .stamp {
+    display: block;
+    width: fit-content;
+    max-width: none;
+    margin: 10px 4px 0 auto;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 8px 14px;
+    transform: rotate(-3deg);
+  }
+}
+
+/* ---------- Author card on phones ----------
+   The laptop card is a photo column beside the text, which on a phone
+   left the whole bio indented and the links wrapping. Here the photo and
+   name share the first row, the bio runs the full width, "Work with me"
+   is a full-width button, and the three links sit on one line under it. */
+@media (max-width: 560px) {
+  .byline {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 14px 14px;
+    align-items: center;
+  }
+  .byline > div {
+    display: contents;
+  }
+  .bylinephoto {
+    width: 52px;
+    height: 52px;
+  }
+  .byline .bylinename {
+    grid-column: 2;
+    margin: 0;
+  }
+  .byline > div > p:not(.bylinename) {
+    grid-column: 1 / -1;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .byline .bylineinvite {
+    margin-top: -4px;
+  }
+  .byline .bylinelinks {
+    gap: 16px 24px;
+    margin-top: 4px;
+  }
+  .bylinelinks .bylinecta {
+    flex: 1 0 100%;
+    justify-content: center;
+    padding: 12px 16px;
+  }
+  .byline .bylinelinks {
+    justify-content: center;
+    gap: 16px 28px;
+  }
+}
+.bylinelinks a:not(.bylinecta) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.bylineicon {
+  flex: none;
+}
+
+/* ---------- Blog page: follow links ----------
+   The same set as the author card: "Work with me" as a pill, then
+   LinkedIn, X and RSS with icons. On phones the pill runs full width and
+   the three links sit centred under it. */
+.writefollow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin: 22px 0 0;
+  font-size: 15px;
+}
+@media (max-width: 560px) {
+  .writefollow {
+    justify-content: center;
+    gap: 16px 28px;
+  }
+}
+
+/* ---------- Blog page: the "Latest" badge ----------
+   Set like the "New" badge on the homepage hero: a small filled clay pill
+   in mono capitals, instead of loose coloured text above the title. */
+.site .leadlabel {
+  justify-self: start;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ember);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }

@@ -16,6 +16,7 @@ import {
   X_HANDLE,
   X_URL,
 } from "@/lib/site";
+import { LI_ICON, LinkIcon, RSS_ICON, X_ICON } from "@/components/LinkIcons";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -160,14 +161,19 @@ export default async function PostPage({ params }: Props) {
                   </svg>
                 </Link>
                 <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                  <LinkIcon d={LI_ICON} />
                   LinkedIn
                 </a>
                 {X_URL && (
                   <a href={X_URL} target="_blank" rel="noopener noreferrer">
+                    <LinkIcon d={X_ICON} />
                     X
                   </a>
                 )}
-                <a href={FEED_PATH}>RSS</a>
+                <a href={FEED_PATH}>
+                  <LinkIcon d={RSS_ICON} />
+                  RSS
+                </a>
               </p>
             </div>
           </section>
