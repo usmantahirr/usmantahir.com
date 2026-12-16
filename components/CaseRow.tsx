@@ -51,7 +51,6 @@ export function CaseRow({
       setOpen(false);
       d.classList.remove("closing");
       d.style.transform = "";
-      document.documentElement.classList.remove("storyopen");
     };
     // Escape: slide down first, then close
     const onCancel = (e: Event) => {
@@ -68,7 +67,6 @@ export function CaseRow({
 
   const show = () => {
     ref.current?.showModal();
-    document.documentElement.classList.add("storyopen");
     setOpen(true);
   };
 

@@ -9,6 +9,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    ".claude/worktrees/**", // Separate checkouts with their own build output.
     "out/**",
     "build/**",
     "next-env.d.ts",

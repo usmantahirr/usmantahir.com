@@ -1,0 +1,305 @@
+/* The studio palette is scoped to the homepage. Articles keep their reading theme. */
+.site:has(.studio) {
+  --studio-gutter: max(5vw, 43.5vw - 1130px);
+  --studio-bar: clamp(56px, 5.6vw, 157px);
+  --studio-label: clamp(15px, 1.17vw, 32px);
+  --studio-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", sans-serif;
+  --linen: #faf8f3;
+  --bg: #fffefb;
+  --surface: #fffdf9;
+  --ink: #1c293d;
+  --ink2: #374457;
+  --head: var(--ink);
+  --muted: #625e58;
+  --line: #dbdad4;
+  --line2: #d3d0c9;
+  --ember: #a64c2e;
+  --ember-ink: #934328;
+  --sage: #f6f5f0;
+  background-image: none;
+  background-color: var(--bg);
+}
+.site.dark:has(.studio) {
+  --linen: #141e2d;
+  --bg: #101722;
+  --surface: #1b283a;
+  --ink: #fcf3e6;
+  --ink2: #e0e2e7;
+  --muted: #bbb8b1;
+  --line: #364254;
+  --line2: #495465;
+  --ember: #f3a77c;
+  --ember-ink: #f6b888;
+  --sage: #192333;
+}
+.studio {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  position: relative;
+  isolation: isolate;
+  background: var(--linen);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--studio-sans);
+  font-weight: 400;
+  transition: background-color .55s ease;
+}
+.studio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--weave) center top / 384px repeat;
+  mix-blend-mode: var(--weave-blend);
+  opacity: .23;
+}
+.studio-copy {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  margin-left: var(--studio-gutter);
+  width: calc(43.5vw - var(--studio-gutter));
+  padding-block: calc(var(--studio-bar) + .8vw) 1.8vw;
+}
+.studio-label {
+  margin: 0 0 .82em;
+  color: var(--ink2);
+  font-size: var(--studio-label);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.5;
+}
+.studio h1 {
+  margin: 0 0 .315em -.037em;
+  font-size: min(4.63vw, 134px);
+  letter-spacing: -.04em;
+  line-height: 1.075;
+}
+.studio-intro {
+  margin: 0;
+  color: var(--ink2);
+  max-width: 24em;
+  font-size: clamp(16px, 1.395vw, 38px);
+  letter-spacing: -.008em;
+  line-height: 1.47;
+  text-wrap: pretty;
+}
+.studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5em 1.8em;
+  margin-top: 1.26em;
+  font-size: var(--studio-label);
+  letter-spacing: -.02em;
+}
+.studio-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  padding-block: 5px;
+  min-height: 36px;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: inset 0 -1px currentColor;
+}
+.studio-actions a:first-child { color: var(--ember-ink); }
+.studio-actions a:first-child:hover { color: var(--ink); }
+.studio-actions span { font-size: 1.2em; line-height: 1; }
+
+/* The grid reserves the image height up front. When the copy needs a
+   taller row, blend only the exposed top edge into the linen. */
+.studio-art {
+  container-type: size;
+  min-height: calc(60vw * 1297 / 2304);
+  position: relative;
+}
+.studio-art img {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: auto;
+  --top-fade: clamp(0px, (100cqh - 100% - 1px) * 12, 6%);
+  mask-image:
+    linear-gradient(to right, transparent, #0002 4%, #000b 10%, #000 15%),
+    linear-gradient(transparent, black var(--top-fade));
+  mask-composite: intersect;
+  transition: filter .55s ease;
+}
+.dark .studio-art img { filter: brightness(.75) saturate(.85); }
+
+/* Reuse the fixed header's scroll, pulse and theme transitions. Keep
+   controls on the light side of the illustration even at the top. */
+.studio-bar {
+  display: flex;
+  align-items: center;
+  width: calc(44vw - var(--studio-gutter));
+  margin-left: var(--studio-gutter);
+  min-height: var(--studio-bar);
+  gap: 1em;
+  font: 500 var(--studio-label)/1.35 var(--studio-sans);
+}
+.signature {
+  width: 26%;
+  margin: 0 auto 0 -1.5%;
+  aspect-ratio: 254 / 57;
+  mask: url("/signature.webp") center / contain no-repeat;
+  background: currentColor;
+  color: var(--ink);
+  transition: color .2s;
+}
+.signature:hover { color: var(--ember-ink); }
+.studio-links { display: flex; align-items: center; gap: 1.1em; }
+.site .studio-nav .navlink,
+.studio-menu {
+  font: inherit;
+  color: var(--ink);
+  white-space: nowrap;
+  letter-spacing: -.02em;
+}
+.site .studio-nav .navlink:hover,
+.studio-menu:hover { color: var(--ember-ink); }
+.studio-menu, .studio-extra { display: none; }
+.studio-nav .tbtn { flex: 0 0 44px; }
+.studio-menu {
+  min-width: 2.7em;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 12px 0;
+}
+.site:has(.studio) :is(#about, #skills, #work, #contact, #writing) {
+  scroll-margin-top: var(--studio-bar);
+}
+
+/* Keep the work and contact sections at the same left margin as the hero.
+   The case sheet itself retains its existing widths and motion. */
+.site:has(.studio) :is(main > section, .contact) {
+  padding-block: clamp(40px, 4vw, 96px);
+}
+.site:has(.studio) :is(.section.band, .contact) {
+  background: var(--sage);
+  --ink2: #374457;
+  --muted: #625e58;
+}
+.site.dark:has(.studio) :is(.section.band, .contact) {
+  --ink2: #e0e2e7;
+  --muted: #bbb8b1;
+}
+.site:has(.studio) :is(.section.band, .contact)::before,
+.site:has(.studio) :is(.section.band, .contact)::after { content: none; }
+.site:has(.studio) :is(main > section, .contact) > .wrap,
+.site:has(.studio) .footin {
+  max-width: 100%;
+  padding-inline: var(--studio-gutter);
+}
+.site #work.section {
+  background: var(--bg);
+  padding-top: clamp(32px, 3.6vw, 100px);
+}
+.site #work :is(.sectitle, .secintro, .phead, .pwho, .pwho h3, .pprob, .pgot, .casetoggle) {
+  font-family: var(--studio-sans);
+  letter-spacing: -.015em;
+  font-weight: 400;
+}
+.site #work .sectitle {
+  font-size: clamp(28px, 2.42vw, 64px);
+  font-weight: 500;
+  letter-spacing: -.028em;
+}
+.site #work .secintro,
+.site #work .pprob p {
+  color: var(--ink2);
+  font-size: clamp(17px, 1.33vw, 34px);
+  line-height: 1.5;
+  margin: 0;
+}
+.site #work .secintro { margin-top: .55em; max-width: 57em; }
+.site #work .ptable { border-top: 0; margin-top: clamp(24px, 2.4vw, 64px); }
+.site #work .prow {
+  padding-block: clamp(24px, 2.1vw, 62px);
+  border-color: var(--line);
+}
+.site #work .phead,
+.site #work .pwho p {
+  color: var(--muted);
+  font-size: var(--studio-label);
+  text-transform: none;
+}
+.site #work .phead { padding-block: 0 1em; }
+.site #work :is(.pwho h3, .pgot) {
+  font-size: clamp(20px, 1.7vw, 43px);
+  line-height: 1.25;
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+.site #work .casetoggle {
+  font-size: var(--studio-label);
+  color: var(--ember-ink);
+  box-shadow: inset 0 -1px currentColor;
+}
+.site #work .casetoggle:hover { color: var(--ink); }
+@media (min-width: 901px) {
+  .site #work .prow { grid-template-columns: 24% 36% 32%; column-gap: 4%; }
+}
+@media (max-width: 1200px) {
+  .site:has(.studio) { --studio-gutter: 4vw; }
+  .studio-bar { position: relative; gap: 1.1em; }
+  .signature { width: 36%; }
+  .studio-menu, .site .studio-nav .studio-contact { display: block; }
+  .studio-links { display: none; }
+  .studio-menu[aria-expanded=true] + .studio-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    gap: 0;
+    padding: 10px 24px;
+    background: var(--bg);
+    box-shadow: 0 12px 24px #1c293d1a;
+    border: 1px solid var(--line);
+  }
+  .studio-links .navlink { display: flex; }
+  .studio-copy { padding-block: calc(var(--studio-bar) + 10px) 17px; }
+  .studio-actions { gap: .5em 1.28em; margin-top: 1em; }
+  .studio-label { margin-bottom: .55em; }
+}
+@media (max-width: 820px) {
+  .site:has(.studio) {
+    --studio-gutter: 5vw;
+    --studio-bar: 68px;
+  }
+  .studio-bar { width: auto; margin-inline: var(--studio-gutter); gap: 3vw; }
+  .signature { width: min(32vw, 180px); }
+  .studio { display: block; padding-top: var(--studio-bar); }
+  .studio-copy {
+    width: auto;
+    max-width: 620px;
+    margin-inline: auto;
+    padding: 5.6vw var(--studio-gutter) 16px;
+  }
+  .studio h1 { font-size: min(10.65vw, 65px); }
+  .studio-label { margin-bottom: 12px; }
+  .studio-intro { font-size: clamp(17px, 4.6vw, 20px); }
+  .studio-actions { margin-top: 17px; font-size: clamp(14px, 4vw, 17px); gap: .4em 5vw; }
+  .studio-art { min-height: 0; container-type: normal; }
+  .studio-art img { position: static; mask-image: linear-gradient(transparent, black 6%); }
+}
+@media (max-width: 380px) {
+  .studio-bar { font-size: 14px; gap: 2vw; }
+  .studio-contact span { display: none; }
+  .studio-actions { gap: .3em 3vw; }
+}
+@media (max-width: 350px), (min-width: 821px) and (max-width: 890px) {
+  .studio-actions { font-size: clamp(13px, 1.65vw, 14px); gap: .4em .8em; }
+  .studio-actions a { gap: .22em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio, .studio-art img { transition: none; }
+}

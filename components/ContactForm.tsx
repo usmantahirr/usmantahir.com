@@ -63,7 +63,7 @@ export function ContactForm() {
             id="cf-msg"
             name="message"
             required
-            placeholder="What are you building, and what's the role?"
+            placeholder="What would you like help with?"
           />
         </div>
         {status === "error" && (

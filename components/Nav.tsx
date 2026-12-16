@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -8,7 +8,8 @@ import { X_URL } from "@/lib/site";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
-  const inWriting = usePathname().startsWith("/writing");
+  const pathname = usePathname();
+  const inWriting = pathname.startsWith("/writing");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -16,6 +17,8 @@ export function Nav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  if (pathname === "/") return <StudioNav scrolled={scrolled} />;
 
   return (
     <nav className={`nav${scrolled ? " scrolled" : ""}`}>
@@ -81,6 +84,72 @@ export function Nav() {
           )}
           <ThemeToggle />
         </div>
+      </div>
+    </nav>
+  );
+}
+
+function StudioNav({ scrolled }: { scrolled: boolean }) {
+  const [expanded, setExpanded] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
+  const nav = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const dismissOutside = (event: Event) => {
+      if (!nav.current?.contains(event.target as Node)) setExpanded(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setExpanded(false);
+        menu.current?.focus();
+      }
+    };
+    const desktop = matchMedia("(min-width: 1201px)");
+    const reset = () => setExpanded(false);
+    desktop.addEventListener("change", reset);
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      desktop.removeEventListener("change", reset);
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [expanded]);
+
+  return (
+    <nav
+      ref={nav}
+      aria-label="Main"
+      className={`nav studio-nav${scrolled ? " scrolled" : ""}`}
+      onClick={(event) => {
+        if ((event.target as Element).closest("a")) setExpanded(false);
+      }}
+    >
+      <div className="studio-bar">
+        <a href="#top" className="signature" aria-label="Usman Tahir, home" />
+        <button
+          ref={menu}
+          className="studio-menu"
+          aria-controls="studio-links"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? "Close" : "Menu"}
+        </button>
+        <div id="studio-links" className="studio-links">
+          <a className="navlink" href="#work">Case studies</a>
+          <Link className="navlink navkeep" href="/writing">Writing</Link>
+          <a className="navlink" href="#about">About</a>
+          <a className="navlink studio-extra" href="#skills">Capabilities</a>
+          <a className="navlink studio-extra" href="/usman-tahir-cv.pdf" download>Download CV</a>
+        </div>
+        <a className="navlink studio-contact" href="#contact">
+          Get in touch <span aria-hidden="true">↗</span>
+        </a>
+        <ThemeToggle />
       </div>
     </nav>
   );

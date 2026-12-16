@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Young_Serif, Source_Sans_3, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "./studio.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Nav } from "@/components/Nav";
 import { Analytics } from "@vercel/analytics/next";
@@ -29,7 +30,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 const DESCRIPTION =
-  "Usman Tahir, senior product engineer and founder in Amsterdam. Bring me a hard product problem, and I'll solve it, usually with AI. 10+ years across fintech, insurance and healthcare.";
+  "Usman Tahir, senior product engineer and founder in Amsterdam. I work with founders to decide what to ship first, write the code and improve the product. 10+ years across fintech, insurance and healthcare.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

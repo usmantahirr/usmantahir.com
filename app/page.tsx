@@ -1,4 +1,5 @@
-import { HeroMedia } from "@/components/HeroMedia";
+import Image from "next/image";
+import studio from "@/assets/soft-knit.webp";
 import { RevealObserver } from "@/components/RevealObserver";
 import { Timeline } from "@/components/Timeline";
 import { ContactForm } from "@/components/ContactForm";
@@ -51,40 +52,33 @@ export default function Home() {
         }}
       />
 
-      <header className="hero">
-        <div className="heroglow" />
-        <HeroMedia />
-        <div className="herocontent">
-          <div className="wrap">
-            <p className="kick rise r1">Usman Tahir, senior product engineer in Amsterdam</p>
-            <h1 className="h1 disp rise r1">
-              Bring me a <span className="hili hili-load">hard product problem.</span>
-            </h1>
-            <p className="sub rise r2">
-              I&rsquo;ll solve it, usually with AI. More than ten years of
-              building and owning products end to end, across fintech,
-              insurance and healthcare.
-            </p>
-            <div className="ctarow rise r3">
-              <a
-                className="btn btn-primary"
-                href="/usman-tahir-cv.pdf"
-                download="Usman-Tahir-CV.pdf"
-              >
-                Download CV
-              </a>
-              <a className="tlink" href="#contact">
-                Get in touch
-              </a>
-            </div>
-            {latest && (
-              <Link className="heronew herolatest rise r4" href={`/writing/${latest.slug}`}>
-                <b>New</b>
-                <span className="heronewtitle">{latest.title}</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            )}
+      <header id="top" className="studio">
+        <div className="studio-copy">
+          <p className="studio-label rise r1">Product engineer in Amsterdam</p>
+          <h1 className="disp rise r1">
+            I build products<br />
+            <span className="hili hili-load">with founders.</span>
+          </h1>
+          <p className="studio-intro rise r2">
+            I’ll help you decide what to ship first, write the code, and
+            improve the product as we learn from customers.
+          </p>
+          <div className="studio-actions rise r3">
+            <a className="tlink" href="#contact">
+              Tell me about your product <span aria-hidden="true">↗</span>
+            </a>
+            <a className="tlink" href="#work">
+              See my work <span aria-hidden="true">↓</span>
+            </a>
           </div>
+        </div>
+        <div className="studio-art">
+          <Image
+            src={studio}
+            sizes="(max-width: 820px) 100vw, 60vw"
+            alt="Usman sketches a mobile app while Leela watches his pencil and Mona looks out over an Amsterdam canal."
+            preload
+          />
         </div>
       </header>
 
@@ -565,7 +559,7 @@ export default function Home() {
         <section className="section teams" id="teams">
           <div className="wrap">
             <div className="teamsgrid">
-              <h2 className="sectitle disp">Working with teams</h2>
+              <h2 className="sectitle disp" id="about">About me</h2>
               <p>
                 Most of my work is shipping. When a product needed a team run, I
                 ran it: ten engineers at Droobi as the only one on site, setting
@@ -602,13 +596,10 @@ export default function Home() {
           <div className="contactgrid">
             <div className="contactlead">
               <h2 className="sectitle disp">
-                Got a <span className="hili reveal">hard problem?</span>
+                Let’s talk about <span className="hili reveal">your product.</span>
               </h2>
               <p className="cnote">
-                Looking for a senior or lead engineering role at a company that
-                takes engineering seriously and keeps evolving. If that&rsquo;s
-                you, say hello.
-
+                Tell me what you’re building, who it’s for and where you’re stuck.
               </p>
               <a className="cmail disp" href="mailto:hello@usmantahir.com">
                 hello@usmantahir.com

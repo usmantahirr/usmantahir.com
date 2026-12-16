@@ -260,132 +260,6 @@ a:hover {
     transform: none;
   }
 }
-/* hero */
-.hero {
-  position: relative;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-}
-.heroglow {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: radial-gradient(52% 46% at 24% -8%, var(--glow), transparent 60%),
-    linear-gradient(155deg, var(--bg) 0%, var(--bg2) 100%);
-}
-.hmedia {
-  position: absolute;
-  /* Wider stage than the text (2460 vs 1760): the character's video frame
-     carries ~350px of empty space on his right, so a narrower stage would
-     over-inset the *visible* body. This offset makes the visible character's
-     right margin track the text's left margin across ultra-wide widths. */
-  right: max(5%, calc((100% - 2460px) / 2));
-  bottom: 0;
-  top: 0;
-  width: 56%;
-  z-index: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  pointer-events: none;
-}
-/* Floor shadow so the character stands on the page instead of floating. */
-.hmedia::after {
-  content: "";
-  position: absolute;
-  right: 4%;
-  bottom: 6px;
-  width: 46%;
-  height: 54px;
-  border-radius: 50%;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(80, 45, 25, 0.16), transparent 70%);
-  filter: blur(8px);
-  pointer-events: none;
-}
-.hmedia video,
-.hmedia img {
-  /* The clip and the freeze frame are stacked in the same spot (identical
-     intrinsic size) so the video→still handoff is a crossfade, never an
-     element swap. */
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  height: 96%;
-  width: auto;
-  max-width: none;
-  object-fit: contain;
-  object-position: bottom right;
-  filter: saturate(1.02);
-  -webkit-mask-image: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(0, 0, 0, 0.5) 15%,
-      #000 29%,
-      #000 80%,
-      transparent 100%
-    ),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, #000 10%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(0, 0, 0, 0.5) 15%,
-      #000 29%,
-      #000 80%,
-      transparent 100%
-    ),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, #000 10%);
-  mask-composite: intersect;
-}
-/* The entrance clip sits on top and crossfades away when it ends. */
-.hmedia-clip {
-  z-index: 2;
-  transition: opacity 0.55s ease;
-}
-.hmedia-clip.ended {
-  opacity: 0;
-}
-/* The freeze frame is always mounted (so it downloads + decodes up front)
-   but hidden under the clip during playback; it flips on at the exact moment
-   the clip begins its fade, so there is nothing to load and no dip. */
-.hmedia-hold {
-  z-index: 1;
-  opacity: 0;
-}
-.hmedia-hold.shown {
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hmedia-clip {
-    transition: none;
-  }
-}
-.mvid-dark {
-  display: none;
-}
-.site.dark .mvid-light {
-  display: none;
-}
-.site.dark .mvid-dark {
-  display: block;
-}
-.herocontent {
-  position: relative;
-  z-index: 3;
-  padding: 120px 0 90px;
-  /* On ultra-wide screens, keep the text block inside a centered ~1760px
-     stage so it doesn't hug the left edge while the character floats far
-     right. Laptop widths (<=1760px) are untouched — margin resolves to 0. */
-  margin-left: max(0px, calc((100% - 1760px) / 2));
-  /* On wide screens the copy steps in from the left edge so it meets the
-     character instead of leaving the middle of the hero empty. */
-  padding-left: clamp(0px, (100vw - 1180px) * 0.22, 120px);
-}
-.hero .wrap {
-  width: 100%;
-}
 .availpill {
   display: inline-flex;
   align-items: center;
@@ -458,12 +332,6 @@ a:hover {
   color: var(--muted);
   margin-top: 22px;
 }
-.ctarow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 38px;
-}
 .btn {
   display: inline-flex;
   align-items: center;
@@ -516,45 +384,6 @@ a:hover {
 .btn-ghost:hover {
   border-color: var(--ink);
   color: var(--ink);
-}
-.scrollcue {
-  position: absolute;
-  left: 40px;
-  bottom: 28px;
-  z-index: 3;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.scrollcue .ln {
-  width: 34px;
-  height: 1px;
-  background: var(--line2);
-  position: relative;
-  overflow: hidden;
-}
-.scrollcue .ln::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--ember);
-  animation: slidein 2.6s ease-in-out 3;
-}
-@keyframes slidein {
-  0% {
-    transform: translateX(-100%);
-  }
-  60% {
-    transform: translateX(100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
 }
 /* section shell */
 .section {
@@ -879,6 +708,16 @@ a:hover {
 .tl.open + .tltogglewrap .tltoggle .pm {
   transform: rotate(45deg);
 }
+@media (prefers-reduced-motion: reduce) {
+  .tldetail,
+  .tltoggle .pm,
+  .btn {
+    transition: none;
+  }
+  .btn:active {
+    transform: none;
+  }
+}
 /* skills */
 /* Capabilities as hairline rows, same language as the work ledger and the
    timeline: label on the left, the stack on the right, no boxes. */
@@ -1088,8 +927,7 @@ a:hover {
   color: var(--muted);
 }
 /* reveal */
-/* Hero entrance: one orchestrated moment on load. The copy rises in short
-   ease-out steps while the character walks in; after that nothing moves. */
+/* The copy rises once in short ease-out steps. */
 .rise {
   opacity: 0;
   transform: translateY(14px);
@@ -1175,9 +1013,6 @@ a:hover {
   .navcontact {
     display: inline-flex;
   }
-  /* The hero is orientation-based, not width-based: portrait tablets use the
-     phone layout (see the mobile block below), landscape tablets fall through
-     to the base laptop layout. So no tablet-specific hero rules live here. */
   .outlist {
     grid-template-columns: 1fr;
   }
@@ -1193,111 +1028,6 @@ a:hover {
   }
   .section {
     padding: 74px 0;
-  }
-}
-/* Phone layout — also used for portrait tablets (any portrait viewport up to
-   1024px). Landscape tablets are wider/short and fall through to the base
-   laptop layout, which reads better in that orientation. */
-@media (max-width: 600px), (max-width: 1024px) and (orientation: portrait) {
-  .hero {
-    min-height: 100svh;
-    display: flex;
-    align-items: flex-end;
-    padding: 0;
-    overflow: hidden;
-  }
-  .heroglow {
-    background: radial-gradient(88% 44% at 60% 9%, var(--glow), transparent 60%),
-      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
-  }
-  .hmedia {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 76px;
-    bottom: 0;
-    width: auto;
-    height: auto;
-    opacity: 1;
-    display: block;
-    margin: 0;
-    /* Full-width clipped box: the centered character (taller/wider than the
-       phone) is clipped here so it can never widen the page. */
-    overflow: hidden;
-  }
-  .hmedia::after {
-    display: none;
-  }
-  .hmedia video,
-  .hmedia img {
-    /* Both layers are absolutely stacked (base rule), so center them on the
-       screen midline directly — .hmedia collapses to zero width here. */
-    left: 50%;
-    right: auto;
-    bottom: 0;
-    transform: translateX(-50%);
-    height: calc(100svh - 76px);
-    width: auto;
-    max-width: none;
-    object-fit: contain;
-    object-position: top center;
-    -webkit-mask-image: linear-gradient(
-        90deg,
-        transparent 0%,
-        #000 17%,
-        #000 83%,
-        transparent 100%
-      ),
-      linear-gradient(180deg, #000 74%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(
-        90deg,
-        transparent 0%,
-        #000 17%,
-        #000 83%,
-        transparent 100%
-      ),
-      linear-gradient(180deg, #000 74%, transparent 100%);
-    mask-composite: intersect;
-  }
-  .herocontent {
-    position: relative;
-    z-index: 3;
-    width: 100%;
-    padding: 158px 0 46px;
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      color-mix(in srgb, var(--bg) 55%, transparent) 24%,
-      var(--bg) 44%
-    );
-  }
-  .availpill {
-    margin-bottom: 16px;
-  }
-  .h1 {
-    font-size: clamp(1.85rem, 7.6vw, 2.45rem);
-    line-height: 1.05;
-    max-width: none;
-  }
-  .sub {
-    max-width: none;
-    margin-top: 16px;
-    font-size: 1.02rem;
-  }
-  .metaline {
-    margin-top: 16px;
-  }
-  .ctarow {
-    margin-top: 24px;
-    gap: 12px;
-  }
-  .ctarow .btn {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-  .scrollcue {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3672,43 +3402,6 @@ a:hover {
   color: var(--ember-ink);
 }
 
-/* hero: the latest post, one line above the headline */
-.heronew {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 100%;
-  margin-bottom: 22px;
-  padding: 6px 14px 6px 6px;
-  border: 1px solid var(--line2);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  font-size: 0.92rem;
-  color: var(--ink);
-  transition: border-color 0.2s;
-}
-.heronew:hover {
-  border-color: var(--ember);
-  color: var(--ink);
-}
-.heronew b {
-  flex: none;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--ember);
-  color: var(--bg);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.heronewtitle {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 #writing .postlead {
   margin-top: 28px;
 }
@@ -3956,11 +3649,6 @@ a:hover {
   letter-spacing: 0;
   font-size: 13px;
 }
-/* the hero's "New" pill keeps its original mono badge */
-.site .heronew b {
-  font-family: var(--font-code), ui-monospace, monospace;
-}
-
 /* buttons: flat, no glow */
 .site .btn {
   font-family: var(--font-hanken), system-ui, sans-serif;
@@ -3991,13 +3679,6 @@ a:hover {
   color: var(--ink2);
 }
 
-/* hero: the full-screen cover stays; flat ground, no glow */
-.site .heroglow {
-  background: var(--bg);
-}
-.site .herocontent {
-  padding-left: clamp(24px, (100vw - 1180px) * 0.3, 160px);
-}
 .site .h1 {
   letter-spacing: -0.01em;
   line-height: 1.04;
@@ -4020,12 +3701,6 @@ a:hover {
   border-radius: 999px;
   background: transparent;
 }
-.site .heronew.herolatest {
-  display: flex;
-  width: fit-content;
-  margin: 26px 0 0;
-}
-
 /* sections: oatmeal and sage take turns, no borders */
 .site .section.band,
 .site.dark .section.band,
@@ -4203,27 +3878,6 @@ a:hover {
 .site .certpill,
 .site .tltoggle {
   font-size: 14px;
-}
-/* problem-first hero: a short line above, the headline, then the actions */
-.kick {
-  font-size: 17px;
-  color: var(--ink2);
-  margin: 0 0 16px;
-}
-.site .hero .h1 {
-  font-size: clamp(2.6rem, 6.2vw, 5.2rem);
-  line-height: 1;
-  max-width: 11ch;
-  text-wrap: balance;
-}
-.site .hero .sub {
-  max-width: 40ch;
-  margin-top: 24px;
-}
-.site .hero .ctarow {
-  align-items: center;
-  gap: 26px;
-  margin-top: 32px;
 }
 .tlink {
   font-weight: 700;
@@ -4446,7 +4100,8 @@ a:hover {
    Laptops and tablets: a centred panel, not full width, with the page
    showing round it. Phones: an app-style sheet across the full width that
    can be dragged down by its header. It is cut from the same linen. */
-html.storyopen {
+/* The lock follows the currently open sheet, including a Next handoff. */
+html:has(dialog.story[open]) {
   overflow: hidden;
 }
 .story {
@@ -4635,13 +4290,6 @@ html.storyopen {
   --seam-in: url("/textures/dark-seam-below.svg");
   --seam-out: url("/textures/dark-seam-above.svg");
 }
-/* light hero shows the linen; the dark hero keeps the flat brown baked into its clip */
-.site .heroglow {
-  background: transparent;
-}
-.site.dark .heroglow {
-  background: var(--bg);
-}
 .site .section.band,
 .site.dark .section.band,
 .site .contact {
@@ -4688,28 +4336,6 @@ html.storyopen {
   .site .section.band,
   .site .contact {
     padding-block: 104px;
-  }
-}
-
-/* ---------- Portrait on big screens ----------
-   Laptops keep the figure at 96% of the hero. On large monitors it would
-   grow past a thousand pixels, so its height eases off to about 80% of
-   the screen. It also lines up with the content: his visible right edge
-   (the clip carries about 22% of its height in empty space on the right)
-   meets the right edge of the nav and the sections, instead of drifting
-   out towards the screen edge. */
-@media (min-width: 1025px), (min-width: 601px) and (orientation: landscape) {
-  .site .hmedia {
-    --figh: min(96svh, calc(300px + 62svh));
-    right: max(5%, calc((100% - 1760px) / 2 + 40px - var(--figh) * 0.22));
-  }
-  .site .hmedia video,
-  .site .hmedia img {
-    height: var(--figh);
-  }
-  .site .hmedia::after {
-    right: calc(var(--figh) * 0.03);
-    width: calc(var(--figh) * 0.34);
   }
 }
 
@@ -4767,16 +4393,6 @@ html.storyopen {
   .hili-load {
     animation: none;
   }
-}
-
-/* ---------- Dark hero: no box around the portrait ----------
-   The dark clip has its background baked in, a shade darker than the page
-   (#14100d against #16120e), so its frame showed as a faint rectangle.
-   Blending it with "lighten" keeps whichever is lighter: the page wins
-   wherever the clip is just background, and the figure, always lighter
-   than the background, comes through untouched. */
-.site.dark .hmedia {
-  mix-blend-mode: lighten;
 }
 
 /* ---------- Text weight on linen ----------
@@ -5712,50 +5328,6 @@ html.storyopen {
 .post .footnotes li::marker {
   color: var(--muted);
   font-size: 0.875em;
-}
-
-/* ---------- Phone hero: keep the text off his face ----------
-   The problem-first hero (a line above, a three-line headline, the
-   actions, the latest post) is taller than the old one, and on a phone
-   with Safari's bars showing it climbed over his face. On phones the
-   type steps down a size, and on short screens the figure is a little
-   smaller and pinned to the top, so his head stays clear and the text
-   starts at his chest. */
-@media (max-width: 600px), (max-width: 1024px) and (orientation: portrait) {
-  .site .herocontent {
-    padding-bottom: 30px;
-    /* the desktop indent would stack on .wrap's own gutter, leaving the
-       text 48px from the left edge and 24px from the right */
-    padding-left: 0;
-  }
-  .kick {
-    font-size: 15px;
-    margin-bottom: 10px;
-  }
-  .site .hero .h1 {
-    font-size: clamp(2.1rem, 8.8vw, 2.6rem);
-    max-width: 12ch;
-  }
-  .site .hero .sub {
-    font-size: 17px;
-    line-height: 1.5;
-    margin-top: 14px;
-  }
-  .site .hero .ctarow {
-    margin-top: 22px;
-    gap: 20px;
-  }
-  .site .heronew.herolatest {
-    margin-top: 18px;
-  }
-}
-@media (max-width: 600px) and (max-height: 820px) {
-  .hmedia video,
-  .hmedia img {
-    top: 0;
-    bottom: auto;
-    height: calc(84svh - 76px);
-  }
 }
 
 /* ---------- Footnote back-links: a drawn arrow, not an emoji ----------

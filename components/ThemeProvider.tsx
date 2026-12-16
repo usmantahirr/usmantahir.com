@@ -2,10 +2,8 @@
 
 import {
   createContext,
-  useCallback,
   useContext,
-  useEffect,
-  useState,
+  useSyncExternalStore,
 } from "react";
 
 type Theme = "light" | "dark";
@@ -24,32 +22,29 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
+// The pre-paint script sets this class from storage or the OS preference.
+// Read the same value after hydration without writing the light default back.
+function readTheme(): Theme {
+  return document.body.classList.contains("dark") ? "dark" : "light";
+}
+
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.body, { attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+
+function toggleTheme() {
+  const dark = document.body.classList.toggle("dark");
+  try {
+    localStorage.setItem("ut-theme", dark ? "dark" : "light");
+  } catch {
+    // The theme still works for this visit when storage is disabled.
+  }
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  // Server renders "light"; the inline head script has already set the correct
-  // class on <body> before paint. On mount we sync React state to that class so
-  // there's no visual flash — only the (invisible) state catches up.
-  const [theme, setTheme] = useState<Theme>("light");
-
-  useEffect(() => {
-    const isDark = document.body.classList.contains("dark");
-    setTheme(isDark ? "dark" : "light");
-  }, []);
-
-  useEffect(() => {
-    document.body.classList.toggle("dark", theme === "dark");
-  }, [theme]);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === "dark" ? "light" : "dark";
-      try {
-        localStorage.setItem("ut-theme", next);
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
-  }, []);
+  const theme = useSyncExternalStore(subscribe, readTheme, (): Theme => "light");
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
