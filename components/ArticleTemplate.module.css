@@ -1,0 +1,44 @@
+.sheet {
+  border-block: 1px solid var(--line);
+  padding: clamp(18px, 3vw, 36px);
+  margin: 1.8em 0;
+  background: var(--linen);
+  font-size: .94em;
+  line-height: 1.52;
+}
+.words { white-space: pre-line; user-select: text; margin-block: 1em; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1.2em; font-size: .94em; }
+.actions button {
+  min-height: 44px;
+  padding: .5em 1.2em;
+  font: inherit;
+  color: var(--bg);
+  background: var(--ink);
+  border-radius: 2em;
+  border: none;
+  cursor: pointer;
+}
+.actions button:hover { background: var(--ember-ink); }
+.actions span { color: var(--moss); }
+
+.prompt {
+  clear: both;
+  margin-block: 1.5em 2em;
+  border-block: 1px solid var(--line);
+  font-size: .94em;
+  line-height: 1.55;
+}
+.prompt summary {
+  padding: .85em 0;
+  color: var(--ink);
+  font-weight: 550;
+  cursor: pointer;
+}
+.prompt summary::marker, .prompt summary:hover { color: var(--ember-ink); }
+.prompt summary span {
+  color: var(--ember-ink);
+  margin-right: .9em;
+  font: 500 .78em var(--font-mono), monospace;
+}
+.prompt[open] { background: var(--linen); padding: 0 1.1em 1.1em; }
+.prompt[open] summary { border-bottom: 1px solid var(--line); }

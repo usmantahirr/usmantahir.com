@@ -1,0 +1,195 @@
+---
+title: "By Monday I’d used half my Claude Code allowance. Where did it go?"
+date: 2026-12-18
+description: "By Monday evening I’d used 53% of my weekly Claude Code allowance. I traced where it went and cut one search of my second brain from 27,000 tokens to 4,700."
+tags: ["Claude Code", "AI engineering", "Process"]
+card: "/writing/claude-code-token-usage/scenes/cover.webp"
+cardAlt: "A red adding machine unspools a long receipt. Only a short section of the paper is marked in yellow."
+share: "If someone on your team is running out of Claude Code hours, try the same small task in two sessions and compare the results."
+seoTitle: "Why is Claude Code using so many tokens? How to cut usage"
+seoDescription: "Check /usage and /context, decide when to use /compact or /clear, and compare two runs of the same task with a reusable Claude Code worksheet."
+keywords: ["reduce Claude Code token usage", "Claude Code usage limits", "Claude Code compact vs clear", "Claude Code context window", "Claude Code knowledge base skill"]
+draft: false
+---
+
+import { usageSheet } from "@/content/worksheets";
+import { ArticleTemplate } from "@/components/ArticleTemplate";
+
+The Claude Code helper fixing a bug in my workout app had 508 tools for making images, videos and voiceovers.
+
+I’d connected those tools for my marketing work. Why was Claude reading about them on a coding job?
+
+On Monday evening, 2 November, I’d used 53% of my weekly allowance. It had reset on Saturday. I had nine chats working on the app, extra usage switched off and five days to go.
+
+Before you clear a chat, check `/usage` for your plan and `/context` for what’s taking up room in that conversation. You can have a nearly empty chat and very little of your week left.
+
+I wanted to know what I could safely cut. My first report made my oldest chats look spectacularly expensive.
+
+## Why was my first estimate so high?
+
+<Figure
+  src="/writing/claude-code-token-usage/scenes/cover.webp"
+  alt="An adding machine with a short part of a long receipt marked in yellow."
+  width={1672}
+  height={941}
+  side="right"
+/>
+
+My script picked up every chat I’d touched that week and counted its entire history. At API list prices, the estimate came out about five and a half times too high.
+
+Say you reopen a chat from September on Monday to fix a typo. My script charged Monday for the whole of September.
+
+It’s a particularly stupid mistake to make when the very thing you’re trying to find out is whether you’ve been keeping chats open too long.
+
+If you build your own report, filter individual messages by timestamp. Count each model response once, even if a copy appears in a fork. Keep work handed to helpers in a separate column.
+
+Once I fixed the filter, I counted 10,266 model steps from 21 to 28 October. A step is one response. Finding a failing test, running it and explaining the failure can take several steps.
+
+## Why does each step cost so much?
+
+Claude reads the conversation so far at each step. In my main chats the median was about 528,000 input tokens per step. Even at a discount, reading cached text accounted for 79% of my estimate at API list prices. I don’t know whether my weekly plan counts those tokens the same way.
+
+In early November even a brand new general helper started with 87,000 tokens. My `CLAUDE.md` accounted for about 3,000. Thirteen connectors loaded descriptions of 779 tools, including all the ones I used to make videos.
+
+<Bars
+  label="Starting context in my setup. General helper 87,000 tokens, reviewer 18,000, check runner 16,000."
+  rows={[
+    { name: "General helper", value: 87000, shown: "87,000" },
+    { name: "Reviewer", value: 18000, shown: "18,000" },
+    { name: "Check runner", value: 16000, shown: "16,000", mine: true }
+  ]}
+  caption="Input tokens at the start of a job, 29 October to 2 November. These helpers did different work, so the bars don’t show the saving on a finished task."
+/>
+
+Across six main chats, requests I started accounted for about 27% of estimated usage. Up to 35% followed messages from other chats and up to 38% followed background tasks finishing. Some of that work was useful. If a test fails, I want the builder to investigate.
+
+## What could I take away?
+
+I could give up the voiceover tools. I was less sure about the reviewer.
+
+**Done, not measured separately.** I blocked the general helper, limited builders and testers to the tools they needed and moved the check runner to Haiku. I removed Figma from every chat. It added 42 tools and I’d used it 16 times in two weeks.
+
+**A deliberate trade-off.** I kept the reviewer on Opus. In about 56% of 330 runs it flagged something it said we had to fix. I haven’t compared it with a cheaper reviewer.
+
+**Measured.** I made Opus the default and asked for Fable by name. Fable’s share of estimated usage fell from 29% in the October study to 1% from 29 October to 2 November. The helpers’ share jumped from 14% to 65%. Output per active day roughly doubled. The estimated cost per commit didn’t fall.
+
+**Done, not measured separately.** I dropped the acknowledgements between chats. They could message each other when blocked or done. I kept one daily update and closed side chats when their tasks ended.
+
+I asked each chat to stick to one issue and use `/clear` between issues. If I cleared the chat on Friday, how would Monday’s chat know why we’d ruled out the obvious fix?
+
+## How do I use files as memory?
+
+I have Claude write unfinished work to a file before I clear the chat. The next chat can read just the relevant decision. Every file it opens takes up room in the conversation.
+
+<div className="tablewrap" role="group" aria-label="Files as memory" tabIndex={0}>
+<table aria-label="Approximate token counts on 18 December. Claude can read one decision, a memory index or a search result without loading the entire collection.">
+  <thead>
+    <tr><th scope="col">Source</th><th scope="col">Tokens on disk</th><th scope="col">Tokens read</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Decision log</th><td>243,000</td><td>190 for one decision or 4,500 for a topic</td></tr>
+    <tr><th scope="row">Memory</th><td>71,000</td><td>5,000 for the index, then any notes needed</td></tr>
+    <tr><th scope="row">Knowledge base</th><td>900,000</td><td>4,700 for one lookup I measured</td></tr>
+  </tbody>
+</table>
+</div>
+
+**Measured.** I split decisions by topic and wrote a script to fetch a single decision by number. From 29 October to 2 November, I found no reads of the full log.
+
+**A deliberate trade-off.** I’d capped each topic file at 12 KB. In my own test the short versions scored 17 out of 22. The full versions scored 22. I raised the limit to 32 KB.
+
+## What goes into my second brain?
+
+I start a fresh Claude Code session called Learnings for each batch of links. I want my next chat to find the bit I’ll forget without reading the whole transcript.
+
+In [one video about paywalls](https://www.youtube.com/watch?v=y0f8-CSOJ58), the presenter said most cancellations happened on the day someone installed the app. It’s the same trap I fell into with my report. *Which cancellations?*
+
+[RevenueCat’s figure](https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026) was for cancellations **of three-day trials**. If I were designing a longer trial, I’d want those last few words to survive the summary.
+
+**Done, not measured separately.** I keep the instructions in `RESEARCH-METHOD.md` and `ADDING-A-NOTE.md`. Here’s the short version.
+
+1. **Choose the depth.** A clip might need a screenshot and a sentence. A pricing decision warrants a full check.
+2. **Check existing notes.** Reuse earlier checks that still hold. Save the transcript separately.
+3. **Trace the claim.** Find the original report and look for contrary evidence. Record the source, correction and next review date.
+4. **Write one note per source.** Separate what the speaker said from what checked out. Add the questions you’d ask to find it again.
+
+Try saving a note like that. Ask a fresh chat, “Does the cancellation figure apply to a longer trial?” See whether it finds the qualifying words and links you to the evidence.
+
+## How much does it cost to ask?
+
+One lookup used to take about 27,000 tokens. Claude read a topic page and several full notes. By December I had 218 notes, about 900,000 tokens in all.
+
+**Done, not measured separately.** Scripts check the notes and build a catalogue. Each note gets a card with the idea, the main claims and how much I trust them. The index knows that “upgrade screen” should also find “paywall”.
+
+When I’m making a decision, my Claude Code skill uses `routes.md` to choose where to look first. A helper on Haiku runs `ask.py` to find the five best cards. If it needs more, it reads a one-page brief and up to two full notes. Opus gets the short answer.
+
+**Measured.** I repeated the 27,000-token lookup. This time it took about 4,700 tokens. That excludes researching and writing the note. In a separate test, searching by role put the right note in the top five 90% of the time, up from 48% without that guidance.
+
+## Why do I still keep long chats?
+
+**A deliberate trade-off.** Halfway through a feature, I want Claude to remember which fixes failed and why. I set automatic compaction to a million tokens. I’d originally planned to have it summarise the conversation at 400,000.
+
+**Measured.** In December I started a chat per feature. Among main chats with at least 20 steps, the median fell from 961 steps in late October and early November to 140 in December. The median peak fell from 966,000 tokens to 399,000.
+
+The chat I used to draft this article has been open since 30 October. By 18 December it had compacted nine times and read about 595 million tokens to write about 1.3 million. That includes all the other writing I did there. I’m rather glad I fixed the date filter.
+
+## Did it work?
+
+I don’t have to wait till Saturday any more.
+
+**Measured.** My main chats carried about a quarter less context per response from 1 to 18 December than from 17 to 28 October. I used the same API list prices throughout and divided each period’s estimated cost by its number of responses.
+
+The average fell by about 40%. Then I tried comparing December with the week that made me check my allowance in the first place.
+
+<div className="tablewrap" role="group" aria-label="Cost comparison" tabIndex={0}>
+<table aria-label="Estimated cost per main-chat response from 1 to 18 December compared with three earlier periods">
+  <thead>
+    <tr><th scope="col">Comparison period</th><th scope="col">December cost per response</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">17 to 28 October, before the model change</th><td>39% lower</td></tr>
+    <tr><th scope="row">19 October to 2 November, the chat length comparison</th><td>26% lower</td></tr>
+    <tr><th scope="row">31 October to 6 November, the week I hit 53%</th><td>14% higher</td></tr>
+  </tbody>
+</table>
+</div>
+
+That week I was mostly building and testing the app. In December I’ve been making more videos and averaging fewer steps a day. My logs cover this Mac and leave out cloud sessions. I can’t tell how much any one change saved on my weekly plan.
+
+## Where should you look in your own setup?
+
+Start with the symptom you recognise. The details vary by version and plan.
+
+**A fresh conversation already looks heavy.** Run `/context` before asking it to work. Look at the space taken up by instructions, tools and memory. If most of it is instructions, find the longest file and ask which tasks need it. Claude Code now loads full connector tool definitions on demand by default. If tools barely register, leave them alone.
+
+**The chat grows every time a test fails.** Ask for the first failing assertion and its file location. Keep the full log in case you need it. On a long investigation, try `/compact Keep the failing test, the hypotheses we ruled out and the next check`.
+
+**You’ve finished one job and started another.** Once you’ve recorded the change, use `/clear` for unrelated work. That starts a new conversation. It won’t give you back the allowance you’ve used. I’d keep the chat open halfway through reproducing a bug.
+
+**The conversation is small but the plan is going fast.** Check `/usage` for other work, especially subagents and repeating tasks. If the recommendations show percentages, read them carefully. Two suggestions can cover the same requests. Adding them together won’t tell you how much you can save.
+
+## What else would I try?
+
+**Ideas I haven’t tested.** Pick the one that matches what you see in `/context`.
+
+- **Long investigations.** Near the limit, save decisions, dead ends and the next check. Start a fresh chat from that file. Or tell Claude what a summary should keep in `CLAUDE.md`.
+- **Routine work.** Try Sonnet for a well-defined build or test pass. My builder and QA tester still run on Opus.
+- **Long test logs.** Trim the output with a hook. Anthropic’s example keeps the last 100 lines.
+- **Unused tools.** Try `gh` or `aws`. I’d also like to switch off unused connectors per chat.
+- **Side questions.** Use `/btw` to ask without adding the exchange to the conversation.
+
+Anthropic documents the [commands](https://code.claude.com/docs/en/commands) and [what counts towards your limits](https://code.claude.com/docs/en/costs). Those are the two pages I’d check if your numbers look different.
+
+## The comparison I’d run before paying for more
+
+Pick a job you do often enough to care about. For me that might be finding out why a test failed. Keep the same failing version of the code, the same model and the same effort setting. Ask for a diagnosis without any edits, so the first run can’t fix the second one.
+
+For example, try your usual chat and a fresh one. Give both the same failing test name and ask each to identify the first failing assertion, explain the cause and propose a way to prove it. Record any follow-up you have to do to get a useful answer.
+
+<ArticleTemplate label="Compare two Claude Code runs" text={usageSheet.text} download="/writing/claude-code-token-usage/worksheet.txt" />
+
+Use the change in each session’s own figures. If all you can see is a rounded plan percentage, a pair of small jobs might barely move it. Don’t turn that into a claim that one was free.
+
+For a builder, I’d happily give up the voiceover tools. I’m less keen to give up the history of the last three fixes we tried. If I have to spend ten minutes explaining why the obvious fix won’t work, I’ve moved some of the work out of Claude’s week and into mine.
+
+That’s why I’d fill in the line about my own time before looking at which run used fewer tokens.

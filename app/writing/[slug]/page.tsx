@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostMotion } from "@/components/PostMotion";
@@ -7,16 +8,14 @@ import { ShareLinks } from "@/components/ShareLinks";
 import { formatDate, getMorePosts, getPost, getPosts } from "@/lib/writing";
 import {
   FEED_ALTERNATE,
-  FEED_PATH,
-  LINKEDIN_URL,
   PERSON,
   PERSON_ID,
   SITE_NAME,
   SITE_URL,
   X_HANDLE,
-  X_URL,
 } from "@/lib/site";
-import { LI_ICON, LinkIcon, RSS_ICON, X_ICON } from "@/components/LinkIcons";
+import portrait from "@/assets/og-portrait-square.jpg";
+import { AuthorLinks } from "../AuthorLinks";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -93,8 +92,8 @@ export default async function PostPage({ params }: Props) {
   };
 
   return (
-    <main className="section writing">
-      <article className="wrap postpage">
+    <main className="writing">
+      <article className="postpage">
         {!post.draft && (
           <script
             type="application/ld+json"
@@ -103,25 +102,27 @@ export default async function PostPage({ params }: Props) {
             }}
           />
         )}
-        <header className="posthead">
-          {post.draft && (
-            <p className="draftnote">
-              Draft. This page only shows on the dev server.
-            </p>
-          )}
-          <Link className="backlink" href="/writing">
-            Blog
-          </Link>
-          <h1 className="writetitle disp">{post.title}</h1>
-          <p className="poststand">{post.description}</p>
-          <p className="postdate">
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {" · "}
-            {post.minutes} min read
-            {post.tags.length > 0 && (
-              <span className="posttags"> · {post.tags.join(", ")}</span>
+        <header className="paper">
+          <div className="posthead">
+            {post.draft && (
+              <p className="draftnote">
+                Draft. This page only shows on the dev server.
+              </p>
             )}
-          </p>
+            <Link className="backlink" href="/writing">
+              All writing
+            </Link>
+            <h1 className="writetitle disp">{post.title}</h1>
+            <p className="poststand">{post.description}</p>
+            <p className="postdate">
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              {" · "}
+              {post.minutes} min read
+              {post.tags.length > 0 && (
+                <span className="posttags"> · {post.tags.join(", ")}</span>
+              )}
+            </p>
+          </div>
         </header>
 
         {post.image && (
@@ -143,8 +144,7 @@ export default async function PostPage({ params }: Props) {
           <ShareLinks url={url} title={post.title} line={post.share} />
 
           <section className="byline" aria-label="About the author">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="bylinephoto" src="/writing/usman-tahir.jpg" alt="Usman Tahir" width={72} height={72} />
+            <Image className="bylinephoto" src={portrait} alt="Usman Tahir" width={72} height={72} />
             <div>
               <p className="bylinename disp">Usman Tahir</p>
               <p>
@@ -153,28 +153,7 @@ export default async function PostPage({ params }: Props) {
                 numbers behind it.
               </p>
               <p className="bylineinvite">Working on something hard? I&rsquo;m happy to hear about it.</p>
-              <p className="bylinelinks">
-                <Link className="bylinecta" href="/#contact">
-                  Work with me
-                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
-                    <path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z" fill="currentColor" />
-                  </svg>
-                </Link>
-                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                  <LinkIcon d={LI_ICON} />
-                  LinkedIn
-                </a>
-                {X_URL && (
-                  <a href={X_URL} target="_blank" rel="noopener noreferrer">
-                    <LinkIcon d={X_ICON} />
-                    X
-                  </a>
-                )}
-                <a href={FEED_PATH}>
-                  <LinkIcon d={RSS_ICON} />
-                  RSS
-                </a>
-              </p>
+              <AuthorLinks />
             </div>
           </section>
 

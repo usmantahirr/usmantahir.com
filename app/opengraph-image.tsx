@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import { ImageResponse } from "next/og";
 import { CLAY, INK, OG_FONTS, OG_SIZE, OG_TYPE, asJpeg, asset, jpegUri } from "@/lib/og";
 import { OG_IMAGE } from "@/lib/site";
@@ -5,7 +6,7 @@ import { OG_IMAGE } from "@/lib/site";
 // The card shown when the homepage or the blog index is shared. The LinkedIn
 // portrait, with its own linen wall extended to the left (outpainted,
 // colour-matched, the original photo laid back over it), and the site's line
-// in black on the wall.
+// in navy on the wall.
 //
 // Two rules from checking it in each app: the face sits inside the middle
 // square, which is all WhatsApp's small preview shows; and the bottom-left
@@ -17,11 +18,12 @@ export const contentType = OG_TYPE;
 const wall = jpegUri(asset("og-portrait-wall.jpg"));
 
 export default async function Image() {
+  // The OG renderer accepts PNG, so use the same signature mask as the navigation.
+  const signature = await sharp("public/signature.webp").png().toBuffer();
   return asJpeg(
     new ImageResponse(
       (
         <div style={{ width: "100%", height: "100%", display: "flex", position: "relative" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={wall} alt="" width={1200} height={630} style={{ position: "absolute", top: 0, left: 0, width: 1200, height: 630 }} />
           <div
             style={{
@@ -36,15 +38,13 @@ export default async function Image() {
               gap: 34,
             }}
           >
-            <div style={{ display: "flex", fontFamily: "Serif", fontSize: 26, color: INK }}>
-              usman<span style={{ color: CLAY }}>·</span>tahir
-            </div>
+            <img src={`data:image/png;base64,${signature.toString("base64")}`} alt="Usman Tahir" width={190} height={43} />
             <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               <div style={{ fontFamily: "Serif", fontSize: 58, lineHeight: 1.06, color: INK }}>
-                Bring me a hard product problem.
+                Yachts, hospitals and a gym coach.
               </div>
               <div style={{ fontFamily: "Sans", fontWeight: 500, fontSize: 28, color: INK }}>
-                I&rsquo;ll solve it, usually with AI.
+                Mustaa, Droobi Health and now Bravilo.
               </div>
               <div
                 style={{

@@ -24,14 +24,11 @@ export const PERSON = {
   name: "Usman Tahir",
   url: "https://usmantahir.com",
   jobTitle: "Senior Product Engineer",
-  description: "Senior product engineer and founder in Amsterdam. Solves hard product problems, usually with AI, and helps teams scale and automate.",
+  description: "Senior product engineer in Amsterdam with over a decade in software. Co-founded Mustaa, led engineering at Droobi Health and now builds Bravilo.",
   sameAs: SAME_AS,
 };
-export const PITCH =
-  "Bring me a hard product problem, and I'll solve it, usually with AI.";
-
 export const FEED_PATH = "/rss.xml";
-export const FEED_TITLE = "Usman Tahir, Blog";
+export const FEED_TITLE = "Usman Tahir, Writing";
 export const FEED_DESCRIPTION =
   "Usman Tahir, senior product engineer and founder in Amsterdam, on building products with AI: what broke, what fixed it, and the numbers behind it.";
 
@@ -44,5 +41,5 @@ export const OG_IMAGE = {
   url: "/opengraph-image", // drawn by app/opengraph-image.tsx
   width: 1200,
   height: 630,
-  alt: "Usman Tahir, senior product engineer. Bring me a hard product problem, and I'll solve it, usually with AI.",
+  alt: "Usman Tahir, Senior Product Engineer in Amsterdam. Yachts, hospitals and a gym coach.",
 };

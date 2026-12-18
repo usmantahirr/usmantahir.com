@@ -20,14 +20,16 @@ const SOCIALS = [
 ];
 
 /** Brand and socials on top, the pages in a row, then the small print. */
-export function Footer() {
+export function Footer({ studio = false }: { studio?: boolean }) {
   return (
     <footer className="foot">
       <div className="footin">
         <div className="foottop">
-          <Link className="mark" href="/">
-            usman<span className="markdot">·</span>tahir
-          </Link>
+          {studio ? (
+            <a className="signature" href="#top" aria-label="Usman Tahir, back to top" />
+          ) : (
+            <Link className="signature" href="/" aria-label="Usman Tahir, home" />
+          )}
           <nav className="footlinks" aria-label="Footer">
             <Link href="/#work">Work</Link>
             <Link href="/writing">Writing</Link>

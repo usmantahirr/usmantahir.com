@@ -1,14 +1,14 @@
 import Image from "next/image";
-import studio from "@/assets/soft-knit.webp";
+import night from "@/assets/soft-knit-night.webp";
+import studio from "@/assets/soft-knit-cover.webp";
 import { RevealObserver } from "@/components/RevealObserver";
 import { Timeline } from "@/components/Timeline";
 import { ContactForm } from "@/components/ContactForm";
 import { CaseRow } from "@/components/CaseRow";
 import { Note } from "@/components/Note";
 import { Footer } from "@/components/Footer";
-import Link from "next/link";
+import { About, Bravilo, HowIWork, Notebook, Skills, WorkingTogether } from "@/components/HomeSections";
 import { PERSON } from "@/lib/site";
-import { formatDate, getPosts } from "@/lib/writing";
 import {
   FidamySpecimen,
   DroobiSpecimen,
@@ -23,25 +23,7 @@ const profileJsonLd = {
   mainEntity: PERSON,
 };
 
-const CAPABILITIES = [
-  { name: "Next.js & React", tech: "App Router, TypeScript, React Query, Zustand, multi-step flows" },
-  { name: "Node.js & AWS", tech: "Lambda, Step Functions, SQS, DynamoDB, Cognito, NestJS" },
-  { name: "Payments", tech: "Stripe, Twikey, SEPA / iDEAL direct debit" },
-  { name: "Identity & Auth", tech: "Cognito, Auth0, Clerk, Keycloak, 2FA" },
-  { name: "Delivery & Quality", tech: "GitHub Actions, GitLab CI, AWS CodeBuild, SonarQube, Jira" },
-  { name: "Observability", tech: "Sentry, New Relic, Amplitude" },
-  { name: "AI features", tech: "ElevenLabs text-to-speech and speech-to-text, Meshy character generation, Claude" },
-];
-
-const TEAMS = [
-  { size: "10", where: "Droobi Health" },
-  { size: "7", where: "MobileLive" },
-  { size: "6", where: "Banzai" },
-  { size: "5", where: "Abu Dhabi" },
-];
-
 export default function Home() {
-  const [latest, ...others] = getPosts().slice(0, 3);
   return (
     <>
       <RevealObserver />
@@ -54,30 +36,38 @@ export default function Home() {
 
       <header id="top" className="studio">
         <div className="studio-copy">
-          <p className="studio-label rise r1">Product engineer in Amsterdam</p>
+          <p className="studio-label rise r1">Senior Product Engineer · Amsterdam</p>
           <h1 className="disp rise r1">
-            I build products<br />
-            <span className="hili hili-load">with founders.</span>
+            Yachts, hospitals<br />
+            <span className="hili hili-load">and a gym coach.</span>
           </h1>
           <p className="studio-intro rise r2">
-            I’ll help you decide what to ship first, write the code, and
-            improve the product as we learn from customers.
+            I co-founded Mustaa in Rotterdam and led the engineering team at
+            Droobi Health in Doha. Now I’m in Amsterdam building Bravilo for
+            anyone who walks into a gym and wonders where to start.
           </p>
           <div className="studio-actions rise r3">
-            <a className="tlink" href="#contact">
-              Tell me about your product <span aria-hidden="true">↗</span>
-            </a>
             <a className="tlink" href="#work">
               See my work <span aria-hidden="true">↓</span>
+            </a>
+            <a className="tlink" href="#contact">
+              Let’s talk <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
         <div className="studio-art">
           <Image
             src={studio}
-            sizes="(max-width: 820px) 100vw, 60vw"
+            sizes="(max-width: 820px) 100vw, (max-aspect-ratio: 6/5) 100vw, 66vw"
             alt="Usman sketches a mobile app while Leela watches his pencil and Mona looks out over an Amsterdam canal."
             preload
+          />
+          <Image
+            className="studio-night"
+            src={night}
+            sizes="(max-width: 820px) 100vw, (max-aspect-ratio: 6/5) 100vw, 66vw"
+            alt=""
+            loading="lazy"
           />
         </div>
       </header>
@@ -486,109 +476,13 @@ export default function Home() {
           </div>
         </section>
 
-        {latest && (
-          <section className="section" id="writing">
-            <div className="wrap">
-              <h2 className="sectitle disp">Writing</h2>
-              <p className="secintro">
-                How I build products with AI: what I tried, what broke, and the
-                rule that came out of it.
-              </p>
-              <Link className={latest.card ? "postlead withcard" : "postlead"} href={`/writing/${latest.slug}`}>
-                {latest.card && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img className="leadcard" src={latest.card.src} alt={latest.card.alt} width={1600} height={905} loading="lazy" />
-                )}
-                <span className="leadtext">
-                  <span className="postdate">
-                    Latest · <time dateTime={latest.date}>{formatDate(latest.date)}</time>
-                    {" · "}
-                    {latest.minutes} min read
-                  </span>
-                  <span className="leadtitle disp">{latest.title}</span>
-                  <span className="postdesc">{latest.description}</span>
-                  <span className="tlink">Read the post</span>
-                </span>
-              </Link>
-              {others.length > 0 && (
-                <ul className="postlist">
-                  {others.map((post) => (
-                    <li key={post.slug}>
-                      <Link className="postrow" href={`/writing/${post.slug}`}>
-                        <span className="postdate">
-                          <time dateTime={post.date}>{formatDate(post.date)}</time>
-                        </span>
-                        <span className="postrowtext">
-                          <span className="posttitle disp">{post.title}</span>
-                          <span className="postdesc">{post.description}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <p className="homewritingmore">
-                <Link className="tlink" href="/writing">All posts</Link>
-              </p>
-            </div>
-          </section>
-        )}
-
-        <section className="section band" id="skills">
-          <div className="wrap">
-            <h2 className="sectitle disp">Capabilities</h2>
-            <div className="capgrid">
-              {CAPABILITIES.map((c) => (
-                <div className="cap" key={c.name}>
-                  <h3 className="disp">{c.name}</h3>
-                  <p>{c.tech}</p>
-                </div>
-              ))}
-            </div>
-            <p className="certline">
-              <b>Regulated work:</b>{" "}AFM-compliant insurance flows,
-              HIPAA-aligned health data, and Qatar&rsquo;s health-data
-              residency law.
-            </p>
-            <p className="certline">
-              <b>AWS Certified Developer, Associate</b>, exam booked
-            </p>
-          </div>
-        </section>
-
-        <section className="section teams" id="teams">
-          <div className="wrap">
-            <div className="teamsgrid">
-              <h2 className="sectitle disp" id="about">About me</h2>
-              <p>
-                Most of my work is shipping. When a product needed a team run, I
-                ran it: ten engineers at Droobi as the only one on site, setting
-                the standards and the delivery cadence while building the web
-                frontend myself; five on the national screening platform in Abu
-                Dhabi, delivered in four months. I&rsquo;ve also shipped inside
-                teams: seven at MobileLive, where I led the Freedom Mobile to
-                Rogers integration, and six at Banzai, building AI voice and
-                character features for CreateStudio. I hire, review and
-                mentor.{" "}
-                <span className="em">
-                  I&rsquo;d rather be measured by what the team shipped than by my
-                  title.
-                </span>
-
-              </p>
-            </div>
-            <div className="teamcount" aria-label="Teams I’ve worked in">
-              {TEAMS.map((t) => (
-                <div key={t.where}>
-                  <b className="disp">{t.size}</b>
-                  <span>{t.where}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
+        <Bravilo />
+        <HowIWork />
+        <Notebook />
+        <About />
         <Timeline />
+        <Skills />
+        <WorkingTogether />
       </main>
 
       <section className="contact" id="contact">
@@ -596,10 +490,10 @@ export default function Home() {
           <div className="contactgrid">
             <div className="contactlead">
               <h2 className="sectitle disp">
-                Let’s talk about <span className="hili reveal">your product.</span>
+                What are you trying to <span className="hili reveal">figure out?</span>
               </h2>
               <p className="cnote">
-                Tell me what you’re building, who it’s for and where you’re stuck.
+                Tell me where you’ve got to and what you’re still deciding.
               </p>
               <a className="cmail disp" href="mailto:hello@usmantahir.com">
                 hello@usmantahir.com
@@ -610,7 +504,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Footer />
+      <Footer studio />
     </>
   );
 }

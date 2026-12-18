@@ -21,6 +21,21 @@ function slideClosed(d: HTMLDialogElement | null) {
   window.setTimeout(() => d.close(), 260);
 }
 
+// Use the original opener so every entry point shares the same dialog.
+function openCase(name: string) {
+  document.querySelector<HTMLButtonElement>(
+    `[data-case="${name}"] .casetoggle`
+  )?.click();
+}
+
+export function CaseLink({ name, children }: { name: string; children: React.ReactNode }) {
+  return (
+    <button type="button" aria-haspopup="dialog" onClick={() => openCase(name)}>
+      {children}
+    </button>
+  );
+}
+
 export function CaseRow({
   name,
   next,
@@ -66,7 +81,10 @@ export function CaseRow({
   }, []);
 
   const show = () => {
-    ref.current?.showModal();
+    const dialog = ref.current;
+    if (!dialog) return;
+    dialog.showModal();
+    dialog.scrollTop = 0;
     setOpen(true);
   };
 
@@ -74,16 +92,14 @@ export function CaseRow({
 
   const openNext = () => {
     ref.current?.close();
-    const btn = document.querySelector<HTMLButtonElement>(
-      `[data-case="${next}"] .casetoggle`
-    );
-    btn?.click();
+    openCase(next);
   };
 
-  // Phone: drag the sheet down by its header to close it.
+  // Touch screens: drag the sheet down by its header to close it.
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.pointerType !== "touch" || !ref.current) return;
     if ((e.target as HTMLElement).closest("button")) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = { y: e.clientY, dy: 0 };
     ref.current.style.transition = "none";
   };
@@ -144,7 +160,7 @@ export function CaseRow({
             </button>
           </header>
           {/* wide sheets: the diagram across the top, then the story in a
-              reading column beside a pinned column of facts and outcomes */}
+              reading column beside the facts and outcomes */}
           <div className="storyfig">{figure}</div>
           <aside className="storyaside">
             <div className="storyfacts">

@@ -1,0 +1,59 @@
+.sheet.sheet {
+  container-type: inline-size;
+  max-width: 100%;
+  margin-block: 1.6em;
+  border-block: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 55% 1fr;
+  align-items: center;
+  gap: 4%;
+  padding: 1.35em 0;
+  color: var(--ink2);
+  font: 400 clamp(1rem, 2cqi, 1.25rem)/1.45 var(--studio-sans);
+  text-wrap: pretty;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.row strong {
+  display: block;
+  margin-bottom: .3em;
+  font-size: 1.12em;
+  line-height: 1.25;
+}
+
+.page {
+  width: 100%;
+  display: block;
+  color: var(--ink);
+  font-size: 25px;
+}
+
+.paper { fill: var(--linen); }
+.headline, .smaller {
+  fill: currentColor;
+  stroke: none;
+}
+.headline {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+.smaller { font-size: 13px; }
+.smaller[font-size] { font-size: 16px; }
+
+@container (max-width: 680px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: .75em;
+  }
+  .page {
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+}

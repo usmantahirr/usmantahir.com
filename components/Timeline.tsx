@@ -1,110 +1,99 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 const ROWS = [
   {
-    company: "Banzai (Nasdaq: BNZI)",
-    role: "Freelance Engineer (part-time)",
+    company: "Banzai",
+    role: "Full-Stack Engineer, AI Platforms",
+    engagement: "Freelance",
     year: "2025 to 2026",
     detail:
-      "Built AI voice and character features for CreateStudio (90,000+ customers) and a Cognito-based authentication platform.",
+      "I built AI features for CreateStudio’s video editor and an internal sign-in service with NestJS and AWS Cognito. I also worked on Reach, Banzai’s event marketing platform.",
   },
   {
     company: "Nationale-Nederlanden",
     role: "Senior Full-Stack Engineer",
     year: "2022 to 2023",
     detail:
-      "Built the frontend for a greenfield mortgage-intake platform inside a regulated bank, integrating legacy and government systems.",
+      "I built the frontend for a new mortgage application process, connecting it to the bank’s existing systems and government data.",
   },
   {
     company: "MobileLive",
     role: "Software Engineer III",
     year: "2017 to 2019",
     detail:
-      "Led the Freedom Mobile → Rogers post-acquisition integration for two of Canada's largest telecoms.",
+      "I led a team of five moving customer portal features from Freedom Mobile to Rogers and adapting the Node.js integrations.",
   },
   {
     company: "BlueEast (Orient Group)",
     role: "Software Engineer",
     year: "2016 to 2017",
     detail:
-      "Built an IoT home-automation platform with MQTT device-to-cloud messaging; shipped the first market release.",
+      "I built the Node.js backend for the first release of a home automation platform. We used MQTT to keep devices and the app in sync.",
   },
   {
     company: "Ebryx / FireEye",
     role: "Software Engineer",
     year: "2015 to 2016",
     detail:
-      "Built the UI for a security-analytics platform visualizing real-time threat data alongside FireEye appliances.",
+      "I built the interface analysts used to monitor threats in real time alongside FireEye security appliances.",
   },
 ];
 
 export function Timeline() {
-  const [showDetail, setShowDetail] = useState(false);
-  // React owns the scroll-reveal `in` state for this element. The global
-  // RevealObserver mutates className imperatively, which React would clobber
-  // on every showDetail re-render (hiding the whole timeline). Managing it in
-  // state keeps `in` across re-renders.
-  const [revealed, setRevealed] = useState(false);
-  const tlRef = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState<string[]>([]);
+  const allOpen = expanded.length === ROWS.length;
 
-  useEffect(() => {
-    const el = tlRef.current;
-    if (!el) return;
-    if (el.classList.contains("in")) {
-      setRevealed(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            setRevealed(true);
-            io.disconnect();
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+  function toggle(company: string) {
+    setExpanded((open) =>
+      open.includes(company) ? open.filter((name) => name !== company) : [...open, company]
     );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  }
 
   return (
     <section className="section" id="career">
       <div className="wrap">
         <div className="sechead reveal">
-          <h2 className="sectitle disp">Other experience</h2>
-        </div>
-        <div
-          ref={tlRef}
-          className={`tl reveal${revealed ? " in" : ""}${
-            showDetail ? " open" : ""
-          }`}
-        >
-          {ROWS.map((r) => (
-            <div className="tlrow" key={r.company}>
-              <div className="tlmain">
-                <span className="tlco">{r.company}</span>
-                <span className="tlrole">{r.role}</span>
-              </div>
-              <span className="tlyear">{r.year}</span>
-              <div className="tldetail">
-                <span>{r.detail}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="tltogglewrap">
+          <h2 className="sectitle disp">Where else I’ve worked</h2>
           <button
+            type="button"
             className="tltoggle"
-            onClick={() => setShowDetail((s) => !s)}
-            aria-expanded={showDetail}
+            onClick={() => setExpanded(allOpen ? [] : ROWS.map((row) => row.company))}
+            aria-expanded={allOpen}
+            aria-controls="roles"
           >
-            <span className="pm">+</span>
-            {showDetail ? "Hide detail" : "Show what I did"}
+            <span className="pm" aria-hidden="true">+</span>
+            {allOpen ? "Collapse all" : "Expand all"}
           </button>
+        </div>
+        <div id="roles" className="tl reveal">
+          {ROWS.map(({ company, engagement, role, year, detail }, index) => {
+            const open = expanded.includes(company);
+            const id = `role-detail-${index}`;
+            return (
+              <div className="tlrow" key={company}>
+                <button
+                  type="button"
+                  className="tlmain"
+                  aria-expanded={open}
+                  aria-controls={id}
+                  onClick={() => toggle(company)}
+                >
+                  <span className="tlco">
+                    {company}
+                    {engagement && <small> · {engagement}</small>}
+                  </span>
+                  <span className="tlrole">{role}</span>
+                  <span className="tlyear">{year}</span>
+                  <span className="pm" aria-hidden="true">+</span>
+                </button>
+                <div className="tldetail" id={id} aria-hidden={!open}>
+                  <span>{detail}</span>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

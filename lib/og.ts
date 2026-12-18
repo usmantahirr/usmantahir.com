@@ -5,17 +5,17 @@ import sharp from "sharp";
 
 /**
  * Shared parts of the share cards (app/opengraph-image.tsx and
- * app/writing/[slug]/opengraph-image.tsx), chosen 2 Dec 2026: black type,
+ * app/writing/[slug]/opengraph-image.tsx), navy type,
  * Young Serif and Source Sans 3, the LinkedIn portrait on its own linen wall.
  */
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_TYPE = "image/jpeg";
 
-export const INK = "#1f1a15";
-export const MUTED = "#6b5f51";
-export const OAT = "#f6f0e6";
-export const CLAY = "#9a4a35";
+export const INK = "#1c293d";
+export const MUTED = "#625e58";
+export const OAT = "#faf8f3";
+export const CLAY = "#a64c2e";
 
 export const asset = (name: string) => readFileSync(path.join(process.cwd(), "assets", name));
 export const jpegUri = (buf: Buffer) => `data:image/jpeg;base64,${buf.toString("base64")}`;

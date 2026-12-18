@@ -5,7 +5,7 @@ import "./studio.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Nav } from "@/components/Nav";
 import { Analytics } from "@vercel/analytics/next";
-import { FEED_ALTERNATE, OG_IMAGE, SITE_URL, X_HANDLE } from "@/lib/site";
+import { FEED_ALTERNATE, OG_IMAGE, PERSON, SITE_URL, X_HANDLE } from "@/lib/site";
 
 const display = Young_Serif({
   subsets: ["latin"],
@@ -29,8 +29,7 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const DESCRIPTION =
-  "Usman Tahir, senior product engineer and founder in Amsterdam. I work with founders to decide what to ship first, write the code and improve the product. 10+ years across fintech, insurance and healthcare.";
+const DESCRIPTION = PERSON.description;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
