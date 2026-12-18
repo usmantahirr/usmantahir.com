@@ -7,7 +7,6 @@ import { formatDate, getPosts, type Post } from "@/lib/writing";
 import {
   FEED_ALTERNATE,
   FEED_DESCRIPTION,
-  OG_IMAGE,
   SITE_NAME,
   X_HANDLE,
 } from "@/lib/site";
@@ -25,7 +24,6 @@ export const metadata: Metadata = {
     description: FEED_DESCRIPTION,
     siteName: SITE_NAME,
     locale: "en_US",
-    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
@@ -33,7 +31,6 @@ export const metadata: Metadata = {
     creator: X_HANDLE,
     title: TITLE,
     description: FEED_DESCRIPTION,
-    images: [OG_IMAGE.url],
   },
 };
 

@@ -14,6 +14,7 @@ import {
   SITE_URL,
   X_HANDLE,
 } from "@/lib/site";
+import { shareCards } from "@/content/shareCards";
 import portrait from "@/assets/og-portrait-square.jpg";
 import { AuthorLinks } from "../AuthorLinks";
 
@@ -25,14 +26,23 @@ export function generateStaticParams() {
   return getPosts().map(({ slug }) => ({ slug }));
 }
 
-// The share image comes from opengraph-image.tsx next to this page, so it is
-// left out here; X falls back to it too.
+// Keep the existing image endpoint and provide alt text specific to each post.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
 
   const url = `/writing/${slug}`;
+  const copy = shareCards[slug];
+  const image = {
+    url: `${url}/opengraph-image?v=2-${post.updated}`,
+    type: "image/jpeg",
+    width: 1200,
+    height: 630,
+    alt: [copy?.lines.join(" ") ?? post.title, copy?.detail, post.card?.alt]
+      .filter(Boolean)
+      .join(" "),
+  };
   const title = `${post.title} · Usman Tahir`;
   // Search results get the short title and description when a post sets
   // them; the share cards keep the full headline.
@@ -54,6 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modifiedTime: post.updated,
       authors: [SITE_URL],
       tags: post.tags,
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",

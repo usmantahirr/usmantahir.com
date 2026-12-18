@@ -64,7 +64,6 @@ export const metadata: Metadata = {
     creator: X_HANDLE,
     title: "Usman Tahir · Senior Product Engineer",
     description: DESCRIPTION,
-    images: [OG_IMAGE.url],
   },
 };
 

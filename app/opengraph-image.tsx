@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 import { CLAY, INK, OG_FONTS, OG_SIZE, OG_TYPE, asJpeg, asset, jpegUri } from "@/lib/og";
 import { OG_IMAGE } from "@/lib/site";
 
-// The card shown when the homepage or the blog index is shared. The LinkedIn
+// The card shown when the homepage is shared. The LinkedIn
 // portrait, with its own linen wall extended to the left (outpainted,
 // colour-matched, the original photo laid back over it), and the site's line
 // in navy on the wall.
@@ -30,7 +30,7 @@ export default async function Image() {
               position: "absolute",
               top: 0,
               left: 0,
-              width: 520,
+              width: 565,
               height: 630,
               display: "flex",
               flexDirection: "column",
@@ -40,12 +40,6 @@ export default async function Image() {
           >
             <img src={`data:image/png;base64,${signature.toString("base64")}`} alt="Usman Tahir" width={190} height={43} />
             <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-              <div style={{ fontFamily: "Serif", fontSize: 58, lineHeight: 1.06, color: INK }}>
-                Yachts, hospitals and a gym coach.
-              </div>
-              <div style={{ fontFamily: "Sans", fontWeight: 500, fontSize: 28, color: INK }}>
-                Mustaa, Droobi Health and now Bravilo.
-              </div>
               <div
                 style={{
                   display: "flex",
@@ -54,12 +48,18 @@ export default async function Image() {
                   marginTop: 6,
                   fontFamily: "Sans",
                   fontWeight: 500,
-                  fontSize: 22,
+                  fontSize: 25,
                   color: INK,
                 }}
               >
                 <div style={{ width: 9, height: 9, borderRadius: 5, background: CLAY }} />
                 Senior Product Engineer · Amsterdam
+              </div>
+              <div style={{ fontFamily: "Serif", fontSize: 60, lineHeight: 1.06, color: INK }}>
+                Yachts, hospitals and a gym coach.
+              </div>
+              <div style={{ fontFamily: "Sans", fontWeight: 500, fontSize: 28, width: 415, lineHeight: 1.24, color: INK }}>
+                I co-founded Mustaa, led engineering at Droobi Health and now build Bravilo.
               </div>
             </div>
           </div>
