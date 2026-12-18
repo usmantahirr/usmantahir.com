@@ -41,5 +41,5 @@ export const OG_IMAGE = {
   url: "/opengraph-image", // drawn by app/opengraph-image.tsx
   width: 1200,
   height: 630,
-  alt: "Usman Tahir, Senior Product Engineer in Amsterdam. Yachts, hospitals and a gym coach.",
+  alt: "Usman Tahir, Senior Product Engineer in Amsterdam, sketches an app by the window with Leela and Mona.",
 };

@@ -14,7 +14,6 @@ import {
   SITE_URL,
   X_HANDLE,
 } from "@/lib/site";
-import { shareCards } from "@/content/shareCards";
 import portrait from "@/assets/og-portrait-square.jpg";
 import { AuthorLinks } from "../AuthorLinks";
 
@@ -33,15 +32,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
 
   const url = `/writing/${slug}`;
-  const copy = shareCards[slug];
+  const cover = post.card ?? post.image;
   const image = {
-    url: `${url}/opengraph-image?v=2-${post.updated}`,
+    url: `${url}/opengraph-image?v=3-${post.updated}`,
     type: "image/jpeg",
     width: 1200,
     height: 630,
-    alt: [copy?.lines.join(" ") ?? post.title, copy?.detail, post.card?.alt]
-      .filter(Boolean)
-      .join(" "),
+    alt: cover?.alt ?? "Usman sketches a homepage beside his two cats in Amsterdam.",
   };
   const title = `${post.title} · Usman Tahir`;
   // Search results get the short title and description when a post sets
