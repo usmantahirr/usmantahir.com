@@ -75,10 +75,10 @@ export default function Home() {
       <main>
         <section className="section band" id="work">
           <div className="wrap">
-            <h2 className="sectitle disp">
+            <h2 data-enter="text" className="sectitle disp">
               Problems <span className="hili reveal">I&rsquo;ve solved</span>
             </h2>
-            <p className="secintro">
+            <p data-enter="text" className="secintro">
               Four products, four ways of owning one: from zero, inherited,
               founded, and at national scale.
             </p>
@@ -466,7 +466,7 @@ export default function Home() {
                 </div>
               </CaseRow>
             </div>
-            <p className="workclose disp">
+            <p data-enter="text" className="workclose disp">
               None of these were in a field I already knew. Hand me an
               unfamiliar problem and I start building, learn the domain on the
               way through, and ship something real at the end. That is the

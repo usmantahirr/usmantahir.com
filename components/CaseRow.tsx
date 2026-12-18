@@ -120,7 +120,7 @@ export function CaseRow({
   };
 
   return (
-    <article className="prow" data-case={name}>
+    <article className="prow" data-case={name} data-enter="text">
       <header className="pwho">
         <h3 className="disp">{name}</h3>
         <p>{where}</p>

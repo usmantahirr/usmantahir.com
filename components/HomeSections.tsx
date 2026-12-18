@@ -11,7 +11,7 @@ export function Bravilo() {
   return (
     <section className={`section band ${styles.chapter}`} id="bravilo">
       <div className={`wrap ${styles.pair}`}>
-        <div>
+        <div data-enter="text">
           <p className={styles.label}>What I’m building · Bravilo</p>
           <h2 className="disp">The half hour before the gym</h2>
           <p>
@@ -55,7 +55,7 @@ export function HowIWork() {
   return (
     <section className={`section ${styles.chapter}`} id="approach">
       <div className={`wrap ${styles.split}`}>
-        <div>
+        <div data-enter="text">
           <p className={styles.label}>How I work</p>
           <h2 className="disp">
             I have a habit of turning questions into{" "}
@@ -64,7 +64,7 @@ export function HowIWork() {
         </div>
         <div className={styles.questions}>
           {questions.map(({ product, question, answer }) => (
-            <div key={product}>
+            <div key={product} data-enter="text">
               <h3>
                 {product === "Bravilo" ? (
                   <a href="https://bravilo.app/">{question} <span aria-hidden="true">↗</span></a>
@@ -89,7 +89,7 @@ export function Notebook() {
     <section className={`section band ${styles.chapter}`} id="writing">
       <div className="wrap">
         <div className={styles.pair}>
-          <div>
+          <div data-enter="text">
             <p className={styles.label}>Writing</p>
             <h2 className="disp">I was the only developer. Who else was using my test database?</h2>
             <p>
@@ -108,13 +108,13 @@ export function Notebook() {
             </p>
           </div>
           {feature && (
-            <Link href={`/writing/${feature.slug}`} className={styles.feature}>
+            <Link href={`/writing/${feature.slug}`} data-enter="media" className={styles.feature}>
               <Image src={counting} className={styles.scene} alt="" sizes="(max-width: 820px) 90vw, 42vw" />
               <span>{feature.title}</span><span aria-hidden="true">↗</span>
             </Link>
           )}
         </div>
-        <div className={styles.notebook}>
+        <div className={styles.notebook} data-enter="text">
           <h3>More from my notebook</h3>
           {others.map((post) => (
             <Link key={post.slug} href={`/writing/${post.slug}`}>
@@ -133,8 +133,8 @@ export function About() {
   return (
     <section className={`section ${styles.chapter}`} id="about">
       <div className={`wrap ${styles.split}`} id="teams">
-        <Image className={styles.portrait} src={usman} alt="Usman Tahir" sizes="(max-width: 820px) 45vw, 26vw" />
-        <div>
+        <Image data-enter="media" className={styles.portrait} src={usman} alt="Usman Tahir" sizes="(max-width: 820px) 45vw, 26vw" />
+        <div data-enter="text">
           <p className={styles.label}>About</p>
           <h2 className="disp">I’m Usman.</h2>
           <p>
@@ -203,7 +203,7 @@ const offers = [
 
 function ExperienceList({ rows }: { rows: readonly (readonly [string, string])[] }) {
   return (
-    <dl className={styles.experience}>
+    <dl className={styles.experience} data-enter="text">
       {rows.map(([area, experience]) => (
         <div key={area}>
           <dt>{area}</dt>
@@ -219,7 +219,7 @@ export function Skills() {
     <section className={`section band ${styles.chapter}`} id="skills">
       <div className="wrap">
         <div className={styles.split}>
-          <div>
+          <div data-enter="text">
             <p className={styles.label}>Engineering</p>
             <h2 className="disp">What I work with</h2>
             <p>
@@ -232,7 +232,7 @@ export function Skills() {
         </div>
         <section className={styles.ai} id="applied-ai">
           <div className={styles.split}>
-            <div>
+            <div data-enter="text">
               <p className={styles.label}>Applied AI</p>
               <h2 className="disp">Where I draw the line <span className="hili reveal">with AI</span></h2>
               <p>
@@ -252,7 +252,7 @@ export function Skills() {
             </div>
             <div className={styles.questions}>
               {applied.map(({ title, text, slug }) => (
-                <div key={title}>
+                <div key={title} data-enter="text">
                   <h3>
                     {slug ? (
                       <Link href={`/writing/${slug}`}>
@@ -275,10 +275,10 @@ export function WorkingTogether() {
   return (
     <section className={`section ${styles.chapter}`} id="together">
       <div className="wrap">
-        <h2 className="disp">Where I can <span className="hili reveal">help</span></h2>
+        <h2 className="disp" data-enter="text">Where I can <span className="hili reveal">help</span></h2>
         <div className={styles.offers}>
           {offers.map(([title, detail]) => (
-            <div key={title}>
+            <div key={title} data-enter="text">
               <h3>{title}</h3>
               <p>{detail}</p>
             </div>

@@ -54,7 +54,7 @@ export function Timeline() {
   return (
     <section className="section" id="career">
       <div className="wrap">
-        <div className="sechead reveal">
+        <div className="sechead" data-enter="text">
           <h2 className="sectitle disp">Where else I’ve worked</h2>
           <button
             type="button"
@@ -67,7 +67,7 @@ export function Timeline() {
             {allOpen ? "Collapse all" : "Expand all"}
           </button>
         </div>
-        <div id="roles" className="tl reveal">
+        <div id="roles" className="tl">
           {ROWS.map(({ company, engagement, role, year, detail }, index) => {
             const open = expanded.includes(company);
             const id = `role-detail-${index}`;

@@ -18,7 +18,7 @@ export function BraviloFilm() {
   }
 
   return (
-    <figure>
+    <figure data-enter="media">
       <div className={styles.player}>
         <video
           ref={film}

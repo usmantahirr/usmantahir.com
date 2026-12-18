@@ -973,12 +973,6 @@ a:hover {
 @media (prefers-reduced-motion: reduce) {
   .rise { opacity: 1; transform: none; animation: none; }
 }
-/* Motion rule: nothing fades up on scroll. The one exception is The Pattern
-   quote, the line the page exists to land. Ease-out, short. */
-.reveal {
-  opacity: 1;
-  transform: none;
-}
 .d1 {
   transition-delay: 0.08s;
 }
@@ -1026,10 +1020,6 @@ a:hover {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
   .livedot {
     animation: none;
   }

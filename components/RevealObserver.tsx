@@ -2,35 +2,118 @@
 
 import { useEffect } from "react";
 
-/**
- * Replicates the prototype's global scroll-reveal: any element carrying the
- * `.reveal` class fades/slides in once it enters the viewport. Kept as a single
- * mounted observer (rather than a wrapper component) so the DOM matches the
- * design 1:1 and grid/flex children aren't disturbed by an extra wrapper.
- */
+// Only animate blocks entering from below. The markup is fully visible even
+// before hydration, when restoring scroll position, or without JavaScript.
+function observeEntrances() {
+  const running = new Map<Element, Animation>();
+  let skipUntil = 0;
+  let resetScroll = 0;
+  const root = document.documentElement;
+  const previousBehavior = root.style.scrollBehavior;
+
+  function finishAll() {
+    running.forEach((animation) => animation.cancel());
+    running.clear();
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    let step = 0;
+    for (const { target, isIntersecting, boundingClientRect } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (performance.now() < skipUntil || boundingClientRect.top < 0 ||
+          target.contains(document.activeElement)) continue;
+
+      const media = target.getAttribute("data-enter") === "media";
+      const animation = target.animate(
+        [
+          { transform: media ? "translateY(26px) scale(.965)" : "translateY(22px)", opacity: media ? .14 : .2 },
+          { transform: "none", opacity: 1 },
+        ],
+        {
+          duration: media ? 720 : 640,
+          delay: Math.min(step++, 2) * 70,
+          easing: "cubic-bezier(.22, .65, .25, 1)",
+          fill: "backwards",
+        },
+      );
+      running.set(target, animation);
+      animation.onfinish = () => running.delete(target);
+    }
+  }, { rootMargin: "0px 0px -2px 0px" });
+
+  document.querySelectorAll("main [data-enter]").forEach((node) => {
+    if (node.getBoundingClientRect().top >= window.innerHeight - 2) observer.observe(node);
+  });
+
+  function onFocus(event: FocusEvent) {
+    if (!(event.target instanceof Node)) return;
+    for (const [node, animation] of running) {
+      if (node.contains(event.target)) animation.finish();
+    }
+  }
+
+  // Let the browser handle hash, history and focus. Smooth only nearby
+  // destinations, so a link to Contact never scrolls through the whole site.
+  function onAnchor(event: MouseEvent) {
+    if (!(event.target instanceof Element) || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link?.hash) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+
+    cancelAnimationFrame(resetScroll);
+    root.style.scrollBehavior = previousBehavior;
+    if (Math.abs(target.getBoundingClientRect().top) > window.innerHeight * 1.65) {
+      finishAll();
+      skipUntil = performance.now() + 240;
+      return;
+    }
+    root.style.scrollBehavior = "smooth";
+    resetScroll = requestAnimationFrame(() => { root.style.scrollBehavior = previousBehavior; });
+  }
+
+  document.addEventListener("focusin", onFocus);
+  document.addEventListener("click", onAnchor);
+  return () => {
+    observer.disconnect();
+    finishAll();
+    cancelAnimationFrame(resetScroll);
+    root.style.scrollBehavior = previousBehavior;
+    document.removeEventListener("focusin", onFocus);
+    document.removeEventListener("click", onAnchor);
+  };
+}
+
 export function RevealObserver() {
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            en.target.classList.add("in");
-            io.unobserve(en.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-    );
+    const markers = document.querySelectorAll(".hili.reveal");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduce.matches || !window.IntersectionObserver) {
+      markers.forEach((marker) => marker.classList.add("in"));
+      return;
+    }
+    const ink = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add("in");
+        ink.unobserve(target);
+      }
+    }, { threshold: .12, rootMargin: "0px 0px -8% 0px" });
+    markers.forEach((marker) => ink.observe(marker));
 
-    const t = window.setTimeout(() => {
-      document
-        .querySelectorAll(".reveal:not(.in)")
-        .forEach((el) => io.observe(el));
-    }, 60);
-
+    const stop = observeEntrances();
+    function finish() {
+      stop();
+      ink.disconnect();
+      markers.forEach((marker) => marker.classList.add("in"));
+    }
+    reduce.addEventListener("change", finish, { once: true });
     return () => {
-      window.clearTimeout(t);
-      io.disconnect();
+      reduce.removeEventListener("change", finish);
+      ink.disconnect();
+      stop();
     };
   }, []);
 

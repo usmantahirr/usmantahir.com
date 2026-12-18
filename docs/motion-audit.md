@@ -50,3 +50,11 @@ The first transparent header lost link contrast against the window frames. The o
 ## Small-screen menu · 18 December
 
 At 390px the Menu label sits between the signature and the CV. It changes to Close as an unrounded panel switches from display none to grid, with no transition in either direction. Keep the 900px breakpoint, scroll glass, Writing pulse, theme animation, CV and existing dismissal paths. Put the trigger last so the panel can open beneath it. Animate the two strokes and the panel together, with a shorter exit. Keep closed links inert during the exit and skip transitions for reduced motion.
+
+## 18 December 2026 · Homepage Reveal
+
+After comparing the original homepage, a lighter media treatment and Reveal, Usman chose Reveal. This supersedes the earlier guidance on section entrances. The studio stays still. The existing marker, case drawer, experience controls and article motion keep their own timing.
+
+Only blocks marked with `data-enter` animate, once on entry from below. The first easing curve settled too early for the movement to register while scrolling. Text now rises 22px over 640ms from 20% opacity. Media rises 26px from 96.5% size and 14% opacity over 720ms. Adjacent entries start 70ms apart, capped at 140ms. Server-rendered content stays visible without JavaScript. Initial content, long jumps and keyboard focus skip the entrance. Reduced motion disables these effects and smooth anchor scrolling.
+
+Checked the homepage in the browser at 1280 × 720. “See my work” scrolled to 648px and the first case study settled at full opacity. About jumped directly to its section. Returning to Work kept the case study visible. The drawer opened and Escape closed it.
